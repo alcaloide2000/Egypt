@@ -4,8 +4,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Public+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday: a travel companion for the Nile leg of the tour
-   IDEA the tab row of a guidebook's thumb index: one tab per temple, in the order of the trip
+/* VOICE everyday: a travel companion for visitors to the Nile temples
+   IDEA the tab row of a guidebook's thumb index: one tab per temple, from south to north as the river runs
    PICTURE the chosen guide itself, filling everything below the tabs
    COLOUR the guides' own sandstone ground and dark ink, each tab keyed to its guide's accent
    TYPE Fraunces for the title and site names + Public Sans for the rest, as in the guides
@@ -37,11 +37,9 @@ nav { display: flex; gap: 0.4rem; overflow-x: auto; scroll-snap-type: x proximit
 nav button { all: unset; cursor: pointer; scroll-snap-align: start; flex: none; display: grid; gap: 0.05rem; padding: 0.45rem 0.8rem 0.5rem; border-radius: 10px;
   background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--a); min-height: 44px; }
 nav .n { font-family: var(--display); font-weight: 600; font-size: 0.98rem; white-space: nowrap; }
-nav .d { font-family: var(--mono); font-size: 0.7rem; color: var(--ink-soft); white-space: nowrap; }
 nav button:hover { border-color: var(--a); }
 nav button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 nav button[aria-selected="true"] { background: var(--a); border-color: var(--a); color: #fff; }
-nav button[aria-selected="true"] .d { color: rgba(255, 255, 255, 0.85); }
 main { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .bar { display: flex; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; font-size: 0.8rem; color: var(--ink-soft); padding-block: 0.35rem;
   padding-left: max(3vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(3vw, 16px, env(safe-area-inset-right, 0px)); }
@@ -49,20 +47,20 @@ main { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr
 .bar a:hover { border-bottom-color: currentColor; }
 iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--bg); border-top: 1px solid var(--line); }
 @media (max-width: 600px) {
-  .sub, #note { display: none; }
+  .sub { display: none; }
   header { flex-wrap: nowrap; padding-bottom: 0.4rem; }
   h1 { font-size: 1.1rem; }
   .lang button { padding: 0.3rem 0.6rem; font-size: 0.8rem; }
   nav { padding-bottom: 0.45rem; }
   nav button { padding: 0.35rem 0.65rem 0.4rem; }
-  .bar { justify-content: flex-end; padding-block: 0.25rem; }
+  .bar { padding-block: 0.25rem; }
 }
 </style>
 
 <header>
   <div>
     <h1 id="title">Guías de los templos del Nilo</h1>
-    <p class="sub" id="sub">Diez guías para el tour Alimaña, de Abu Simbel a Abidos, en el orden del viaje.</p>
+    <p class="sub" id="sub">Diez guías de templos del Nilo, de Abu Simbel a Abidos, con plano, notas y audioguía.</p>
   </div>
   <div class="lang" role="group" aria-label="Idioma">
     <button type="button" id="lang-es" aria-pressed="true">Español</button>
@@ -71,7 +69,7 @@ iframe { display: block; width: 100%; height: 100%; border: 0; background: var(-
 </header>
 <nav id="tabs" role="tablist" aria-label="Guides"></nav>
 <main>
-  <div class="bar"><span id="note"></span><a id="solo" href="#" target="_blank" rel="noopener noreferrer"></a></div>
+  <div class="bar"><span id="note"></span></div>
   <iframe id="view" title="Guide"></iframe>
 </main>
 
@@ -79,20 +77,20 @@ iframe { display: block; width: 100%; height: 100%; border: 0; background: var(-
 {
   const A = 'https://claude.ai/artifact/';
   const G = [
-    { k: 'abu-simbel', n: 'Abu Simbel', day: 2, a: '#b5551f', en: ['abu-simbel', '1x954Y6L1mbjz3FA3cZHqc'], es: ['abu-simbel-es', '45NPzC1hj7feRToDRBRDiE'] },
-    { k: 'philae', n: 'Philae', es_n: 'File', day: 3, a: '#2e6e77', en: ['philae', 'NPqkTfiqcjS1p5aFeSzGU6'], es: ['philae-es', 'JTK8UQPrao8JVmKy8Jm3mg', 1] },
-    { k: 'kom-ombo', n: 'Kom Ombo', day: 4, a: '#4f6b3a', en: ['kom-ombo', '8QKk33aTGuyvRtCoUqWgSL'], es: ['kom-ombo-es', 'R1KcBKc14bKtCGdadwmWm2'] },
-    { k: 'edfu', n: 'Edfu', day: 5, a: '#8a5a12', en: ['edfu', 'KQ8oJAQRCnyB7QonPKpkPu'], es: ['edfu-es', 'EsBmPiiHuuDSxH5UaWiGaD', 1] },
-    { k: 'valley', n: 'Valley of the Kings', es_n: 'Valle de los Reyes', day: 6, a: '#6b4a2a', en: ['valley-of-the-kings', 'TDqmmyV6vEBtU6zDTkSqSh'], es: ['valle-de-los-reyes', 'UmCdh2K4RjaCoyfPUAmFUV', 1] },
-    { k: 'hatshepsut', n: 'Hatshepsut', day: 6, a: '#9c3f5e', en: ['hatshepsut-temple', 'ESRCqbteiQ2G2YmxqrRz13'], es: ['templo-de-hatshepsut', 'TusFkeUYdbZd7TZWPpxR5B', 1] },
-    { k: 'karnak', n: 'Karnak', day: 6, a: '#2f4f8a', en: ['karnak', '3nT4c7GL9wbhSUtZRoBuvH'], es: ['karnak-es', '6Dv3kzuMmGC41bmux3QUHU', 1] },
-    { k: 'luxor', n: 'Luxor Temple', es_n: 'Templo de Luxor', day: 6, a: '#7a3b6b', en: ['luxor-temple', 'Lf4xNhpHbVNyTtevaJ5SF5'], es: ['templo-de-luxor', '1unJc2wMLQpNTMpiEeyE9w', 1] },
-    { k: 'abydos', n: 'Abydos', es_n: 'Abidos', day: 7, a: '#5a4a8a', en: ['abydos', 'VSSyo5qJJy7ndEi8anbRSv'], es: ['templo-de-abidos', 'VhG9PLCwiQZGWnCVCQX7R6', 1] },
-    { k: 'dendera', n: 'Dendera', day: 7, a: '#a0522d', en: ['dendera', 'BZHb4TdCwgpJoeRpJvx5Ah'], es: ['templo-de-dendera', 'LWoTFA8KaokoPsW3y5foRK', 1] }
+    { k: 'abu-simbel', n: 'Abu Simbel', a: '#b5551f', en: ['abu-simbel', '1x954Y6L1mbjz3FA3cZHqc'], es: ['abu-simbel-es', '45NPzC1hj7feRToDRBRDiE'] },
+    { k: 'philae', n: 'Philae', es_n: 'File', a: '#2e6e77', en: ['philae', 'NPqkTfiqcjS1p5aFeSzGU6'], es: ['philae-es', 'JTK8UQPrao8JVmKy8Jm3mg', 1] },
+    { k: 'kom-ombo', n: 'Kom Ombo', a: '#4f6b3a', en: ['kom-ombo', '8QKk33aTGuyvRtCoUqWgSL'], es: ['kom-ombo-es', 'R1KcBKc14bKtCGdadwmWm2'] },
+    { k: 'edfu', n: 'Edfu', a: '#8a5a12', en: ['edfu', 'KQ8oJAQRCnyB7QonPKpkPu'], es: ['edfu-es', 'EsBmPiiHuuDSxH5UaWiGaD', 1] },
+    { k: 'valley', n: 'Valley of the Kings', es_n: 'Valle de los Reyes', a: '#6b4a2a', en: ['valley-of-the-kings', 'TDqmmyV6vEBtU6zDTkSqSh'], es: ['valle-de-los-reyes', 'UmCdh2K4RjaCoyfPUAmFUV', 1] },
+    { k: 'hatshepsut', n: 'Hatshepsut', a: '#9c3f5e', en: ['hatshepsut-temple', 'ESRCqbteiQ2G2YmxqrRz13'], es: ['templo-de-hatshepsut', 'TusFkeUYdbZd7TZWPpxR5B', 1] },
+    { k: 'karnak', n: 'Karnak', a: '#2f4f8a', en: ['karnak', '3nT4c7GL9wbhSUtZRoBuvH'], es: ['karnak-es', '6Dv3kzuMmGC41bmux3QUHU', 1] },
+    { k: 'luxor', n: 'Luxor Temple', es_n: 'Templo de Luxor', a: '#7a3b6b', en: ['luxor-temple', 'Lf4xNhpHbVNyTtevaJ5SF5'], es: ['templo-de-luxor', '1unJc2wMLQpNTMpiEeyE9w', 1] },
+    { k: 'dendera', n: 'Dendera', a: '#a0522d', en: ['dendera', 'BZHb4TdCwgpJoeRpJvx5Ah'], es: ['templo-de-dendera', 'LWoTFA8KaokoPsW3y5foRK', 1] },
+    { k: 'abydos', n: 'Abydos', es_n: 'Abidos', a: '#5a4a8a', en: ['abydos', 'VSSyo5qJJy7ndEi8anbRSv'], es: ['templo-de-abidos', 'VhG9PLCwiQZGWnCVCQX7R6', 1] }
   ];
   const T = {
-    en: { title: 'Nile Temple Guides', sub: 'Ten guides for the Alimaña tour, from Abu Simbel to Abydos, in the order of the trip.', day: 'Day', solo: 'Open this guide on its own ↗', audio: 'English guide. The Spanish version has an audio guide.', noaudio: 'English guide.' },
-    es: { title: 'Guías de los templos del Nilo', sub: 'Diez guías para el tour Alimaña, de Abu Simbel a Abidos, en el orden del viaje.', day: 'Día', solo: 'Abrir esta guía sola ↗', audio: 'Guía en español, con audioguía.', noaudio: 'Guía en español (sin audioguía).' }
+    en: { title: 'Nile Temple Guides', sub: 'Ten guides to the temples of the Nile, from Abu Simbel to Abydos, with plans, notes and a Spanish audio guide.', audio: 'English guide. The Spanish version has an audio guide.', noaudio: 'English guide.' },
+    es: { title: 'Guías de los templos del Nilo', sub: 'Diez guías de templos del Nilo, de Abu Simbel a Abidos, con plano, notas y audioguía.', audio: 'Guía en español, con audioguía.', noaudio: 'Guía en español (sin audioguía).' }
   };
   const byId = {};
   G.forEach(g => { byId[g.en[1]] = [g.k, 'en']; byId[g.es[1]] = [g.k, 'es']; });
@@ -107,7 +105,7 @@ iframe { display: block; width: 100%; height: 100%; border: 0; background: var(-
     document.getElementById('sub').textContent = t.sub;
     document.getElementById('lang-en').setAttribute('aria-pressed', lang === 'en');
     document.getElementById('lang-es').setAttribute('aria-pressed', lang === 'es');
-    tabs.innerHTML = G.map(g => `<button type="button" role="tab" id="tab-${g.k}" data-k="${g.k}" style="--a:${g.a}" aria-selected="${g.k === cur}" tabindex="${g.k === cur ? 0 : -1}"><span class="n">${lang === 'es' && g.es_n ? g.es_n : g.n}</span><span class="d">${t.day} ${g.day}</span></button>`).join('');
+    tabs.innerHTML = G.map(g => `<button type="button" role="tab" id="tab-${g.k}" data-k="${g.k}" style="--a:${g.a}" aria-selected="${g.k === cur}" tabindex="${g.k === cur ? 0 : -1}"><span class="n">${lang === 'es' && g.es_n ? g.es_n : g.n}</span></button>`).join('');
   };
 
   const open = (k, l, frag, push) => {
@@ -119,8 +117,6 @@ iframe { display: block; width: 100%; height: 100%; border: 0; background: var(-
     view.title = g.n;
     const t = T[l];
     document.getElementById('note').textContent = l === 'es' ? (audio ? t.audio : t.noaudio) : (g.es[2] ? t.audio : t.noaudio);
-    const solo = document.getElementById('solo');
-    solo.href = A + id; solo.textContent = t.solo;
     const h = '#' + g.k + (l === 'en' ? '-en' : '');
     if (push && location.hash !== h) history.replaceState(null, '', h);
     const b = document.getElementById('tab-' + g.k);
