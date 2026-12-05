@@ -1,4 +1,4 @@
-<title>Nile Temple Guides</title>
+<title>Guías de los templos del Nilo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,12 +61,12 @@ iframe { display: block; width: 100%; height: 100%; border: 0; background: var(-
 
 <header>
   <div>
-    <h1 id="title">Nile Temple Guides</h1>
-    <p class="sub" id="sub">Ten guides for the Alimaña tour, from Abu Simbel to Abydos, in the order of the trip.</p>
+    <h1 id="title">Guías de los templos del Nilo</h1>
+    <p class="sub" id="sub">Diez guías para el tour Alimaña, de Abu Simbel a Abidos, en el orden del viaje.</p>
   </div>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" id="lang-en" aria-pressed="true">English</button>
-    <button type="button" id="lang-es" aria-pressed="false">Español</button>
+  <div class="lang" role="group" aria-label="Idioma">
+    <button type="button" id="lang-es" aria-pressed="true">Español</button>
+    <button type="button" id="lang-en" aria-pressed="false">English</button>
   </div>
 </header>
 <nav id="tabs" role="tablist" aria-label="Guides"></nav>
@@ -98,7 +98,7 @@ iframe { display: block; width: 100%; height: 100%; border: 0; background: var(-
   G.forEach(g => { byId[g.en[1]] = [g.k, 'en']; byId[g.es[1]] = [g.k, 'es']; });
   const tabs = document.getElementById('tabs'), view = document.getElementById('view');
   const store = (k, v) => { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); } catch (e) { v = null; } return v; };
-  let lang = store('nile-lang') === 'es' ? 'es' : 'en', cur = G[0].k;
+  let lang = store('nile-lang') === 'en' ? 'en' : 'es', cur = G[0].k;
 
   const draw = () => {
     const t = T[lang];
@@ -121,15 +121,15 @@ iframe { display: block; width: 100%; height: 100%; border: 0; background: var(-
     document.getElementById('note').textContent = l === 'es' ? (audio ? t.audio : t.noaudio) : (g.es[2] ? t.audio : t.noaudio);
     const solo = document.getElementById('solo');
     solo.href = A + id; solo.textContent = t.solo;
-    const h = '#' + g.k + (l === 'es' ? '-es' : '');
+    const h = '#' + g.k + (l === 'en' ? '-en' : '');
     if (push && location.hash !== h) history.replaceState(null, '', h);
     const b = document.getElementById('tab-' + g.k);
     if (b) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   };
 
   const route = () => {
-    const h = location.hash.slice(1), es = h.endsWith('-es'), k = es ? h.slice(0, -3) : h;
-    if (G.some(g => g.k === k)) open(k, es ? 'es' : 'en', '', false);
+    const h = location.hash.slice(1), suf = h.slice(-3), k = (suf === '-en' || suf === '-es') ? h.slice(0, -3) : h;
+    if (G.some(g => g.k === k)) open(k, suf === '-en' ? 'en' : 'es', '', false);
     else open(cur, lang, '', false);
   };
 
