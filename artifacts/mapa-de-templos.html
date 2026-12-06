@@ -1,0 +1,229 @@
+<title>Templos del Nilo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Public+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ede3cc; --panel: #f7f1e1; --ink: #2b2420; --ink-soft: #5b4f3f; --line: #c9b48c;
+    --water: #a9cfd0; --water-ink: #2e6e77; --hill: #e2d2ae; --era: #e6d8b8;
+    --s-abu-simbel: #b5551f;
+    --s-philae: #2e6e77;
+    --s-kom-ombo: #4f6b3a;
+    --s-edfu: #8a5a12;
+    --s-valley: #6b4a2a;
+    --s-hatshepsut: #9c3f5e;
+    --s-karnak: #2f4f8a;
+    --s-luxor: #7a3b6b;
+    --s-dendera: #a0522d;
+    --s-abydos: #5a4a8a;
+    --display: "Fraunces", Georgia, serif; --body: "Public Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #302f2c; --panel: #3a3936; --ink: #ede3cc; --ink-soft: #b8a98a; --line: #57544c;
+      --water: #3d5552; --water-ink: #6fc2c4; --hill: #47433c; --era: #44423d;
+      --s-abu-simbel: #e58a4d;
+      --s-philae: #6fc2c4;
+      --s-kom-ombo: #9fbf7a;
+      --s-edfu: #e0a74a;
+      --s-valley: #c79a6a;
+      --s-hatshepsut: #e08aa6;
+      --s-karnak: #8db4ea;
+      --s-luxor: #d48cc4;
+      --s-dendera: #e3976a;
+      --s-abydos: #b3a2e6;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #302f2c; --panel: #3a3936; --ink: #ede3cc; --ink-soft: #b8a98a; --line: #57544c;
+    --water: #3d5552; --water-ink: #6fc2c4; --hill: #47433c; --era: #44423d;
+      --s-abu-simbel: #e58a4d;
+      --s-philae: #6fc2c4;
+      --s-kom-ombo: #9fbf7a;
+      --s-edfu: #e0a74a;
+      --s-valley: #c79a6a;
+      --s-hatshepsut: #e08aa6;
+      --s-karnak: #8db4ea;
+      --s-luxor: #d48cc4;
+      --s-dendera: #e3976a;
+      --s-abydos: #b3a2e6;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); line-height: 1.55; }
+  .page { max-width: 1080px; margin: 0 auto; padding-block: clamp(1.5rem, 4vw, 3rem) 3rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--s-karnak); margin: 0 0 0.7rem; }
+  h1 { font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.04; margin: 0 0 0.8rem; text-wrap: balance; }
+  h2 { font-family: var(--display); font-weight: 600; font-size: clamp(1.35rem, 3.5vw, 1.8rem); line-height: 1.15; margin: 0 0 0.5rem; }
+  h3 { font-family: var(--display); font-weight: 600; font-size: 1.05rem; margin: 0 0 0.4rem; }
+  p { margin: 0; }
+  .lede { max-width: 46rem; color: var(--ink-soft); font-size: 1.05rem; }
+  section { margin-top: clamp(2rem, 6vw, 3.25rem); }
+  .section-note { color: var(--ink-soft); font-size: 0.94rem; max-width: 46rem; margin-bottom: 1rem; }
+  .figure { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: clamp(0.75rem, 2vw, 1.2rem); }
+  .figure svg { display: block; width: 100%; height: auto; }
+  .caption { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft); margin-top: 0.6rem; }
+  .maps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  @media (max-width: 700px) { .maps { grid-template-columns: 1fr; } }
+  .maps .map { max-width: 420px; margin: 0 auto; }
+  .tlwrap { overflow-x: auto; }
+  .tlwrap svg { min-width: 680px; }
+  .swipe { display: none; }
+  @media (max-width: 720px) { .swipe { display: block; } }
+  svg text { font-family: var(--body); }
+  .bgr { fill: var(--panel); }
+  .lake { fill: var(--water); }
+  .river { fill: none; stroke: var(--water); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .river.wide { stroke-width: 12; }
+  .hills { fill: var(--hill); }
+  .cliff { fill: none; stroke: var(--ink-soft); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .town { fill: var(--ink-soft); }
+  .cluster { fill: none; stroke: var(--ink-soft); stroke-width: 1.2; stroke-dasharray: 3 2; }
+  .leader { fill: none; stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 3; }
+  .scale { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .na path { fill: var(--ink); } .na text { font-family: var(--mono); font-size: 10px; fill: var(--ink); }
+  .t-site { font-family: var(--display); font-weight: 600; font-size: 13px; fill: var(--ink); paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; }
+  .t-sub { font-family: var(--mono); font-size: 9.5px; fill: var(--ink-soft); paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; }
+  .t-town { font-size: 11px; fill: var(--ink-soft); font-style: italic; paint-order: stroke; stroke: var(--panel); stroke-width: 3px; }
+  .t-water { font-family: var(--display); font-style: italic; font-size: 12px; fill: var(--water-ink); letter-spacing: 0.04em; }
+  .t-region { font-family: var(--mono); font-size: 10px; letter-spacing: 0.3em; fill: var(--ink-soft); opacity: 0.7; }
+  .t-era { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.06em; fill: var(--ink-soft); }
+  .dot { fill: var(--s); stroke: var(--panel); stroke-width: 2; }
+  a.site { text-decoration: none; cursor: pointer; }
+  a.site:hover .t-site, a.site:focus-visible .t-site { fill: var(--s); text-decoration: underline; }
+  a.site:hover .dot, a.site:focus-visible .dot { stroke: var(--ink); }
+  a.site:focus { outline: none; }
+  a.site:focus-visible .hit, a.site:hover .hit { fill: var(--bg); }
+  .era { fill: var(--era); opacity: 0.6; }
+  .tick { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 3; }
+  .zebra { fill: var(--bg); opacity: 0.35; }
+  .hit { fill: transparent; }
+  .bar { fill: var(--s); }
+  .later { opacity: 0.35; }
+  .mark { stroke: var(--ink-soft); stroke-width: 1.2; }
+  .foot { margin-top: 2.5rem; font-size: 0.85rem; color: var(--ink-soft); }
+</style>
+<div class="page">
+  <p class="eyebrow">Alto Egipto y Nubia · diez templos · h. 1950 a. C. – 537 d. C.</p>
+  <h1>Los templos en el Nilo</h1>
+  <p class="lede">Dónde está cada templo a lo largo del río y cuándo se construyó. El Nilo corre hacia el norte, desde el lago Nasser, pasando por Asuán y Luxor, hacia El Cairo; casi todos los visitantes lo recorren en el mismo orden que las pestañas, de Abu Simbel, al sur, a Abidos, al norte. Pulsa un templo en el mapa o en la línea del tiempo para abrir su guía.</p>
+
+  <section aria-labelledby="mapTitle">
+    <h2 id="mapTitle">A lo largo del río</h2>
+    <p class="section-note">Un mapa esquemático, con el sur abajo. Los cuatro lugares de Luxor están demasiado juntos para esta escala, así que tienen su propio recuadro.</p>
+    <div class="maps">
+      <div class="figure">
+<svg class="map" viewBox="0 0 310 600" role="img" aria-label="Mapa esquemático del Nilo desde Abidos, al norte, hasta Abu Simbel, al sur, con los diez templos que tienen guía. De norte a sur: Abidos, al oeste del río; Dendera, en la curva de Qena; los cuatro lugares de Luxor (en el recuadro); Edfu; Kom Ombo; File, en su isla al sur de Asuán; y Abu Simbel, muy al sur, en la orilla oeste del lago Nasser.">
+<rect width="310" height="600" class="bgr"/>
+<path d="M199.6,335.6 L206.1,368.0 L199.6,404.0 L173.5,440.0 L140.9,470.0 L108.3,500.0 L77.8,526.4 L49.6,560.0 L36.5,584.0 L23.5,588.8 L33.3,566.0 L58.3,536.0 L90.9,506.0 L121.3,476.0 L151.7,446.0 L177.8,416.0 L188.7,377.6 L195.2,341.6 Z" class="lake"/>
+<path d="M69.1,17.6 L84.3,38.0 L94.1,51.2 L112.6,68.0 L133.3,86.0 L155.0,82.4 L183.3,72.8 L194.1,89.6 L189.8,101.6 L182.2,116.0 L175.7,128.0 L165.9,152.0 L165.9,177.2 L182.2,200.0 L201.7,214.4 L205.0,245.6 L209.4,276.8 L203.9,302.0 L202.8,321.2 L201.7,335.6" class="river"/>
+<text class="t-region" x="40" y="190">ALTO EGIPTO</text>
+<text class="t-region" x="40" y="420">NUBIA</text>
+<text class="t-water" x="174" y="446">Lago Nasser</text>
+<text class="t-water" x="158" y="176" text-anchor="end">Nilo</text>
+<text class="t-sub" x="12" y="14">El Cairo, a unos 450 km ↑</text>
+<rect x="200.3" y="318.7" width="5" height="5" class="town"/>
+<text class="t-town" x="194" y="324" text-anchor="end">Asuán</text>
+<rect x="187.9" y="64.3" width="5" height="5" class="town"/>
+<text class="t-town" x="196" y="61">Qena</text>
+<circle cx="174.6" cy="125.4" r="13" class="cluster"/>
+<path d="M187.6,125.4 L300,125.4" class="leader"/>
+<text class="t-town" x="158" y="129" text-anchor="end">Luxor</text>
+<circle cx="171.5" cy="123.2" r="2.6" style="fill: var(--s-valley);"/>
+<circle cx="172.0" cy="123.4" r="2.6" style="fill: var(--s-hatshepsut);"/>
+<circle cx="177.5" cy="125.7" r="2.6" style="fill: var(--s-karnak);"/>
+<circle cx="175.6" cy="128.1" r="2.6" style="fill: var(--s-luxor);"/>
+<text class="t-sub" x="193" y="119">Luxor →</text>
+<a class="site" href="https://claude.ai/artifact/VhG9PLCwiQZGWnCVCQX7R6" target="_blank" rel="noopener noreferrer" style="--s: var(--s-abydos);"><circle cx="97.3" cy="69.8" r="6.5" class="dot"/><text class="t-site" x="87" y="74" text-anchor="end">Abidos</text></a>
+<a class="site" href="https://claude.ai/artifact/LWoTFA8KaokoPsW3y5foRK" target="_blank" rel="noopener noreferrer" style="--s: var(--s-dendera);"><circle cx="178.9" cy="75.0" r="6.5" class="dot"/><text class="t-site" x="189" y="79" text-anchor="start">Dendera</text></a>
+<a class="site" href="https://claude.ai/artifact/EsBmPiiHuuDSxH5UaWiGaD" target="_blank" rel="noopener noreferrer" style="--s: var(--s-edfu);"><circle cx="201.0" cy="214.6" r="6.5" class="dot"/><text class="t-site" x="212" y="219" text-anchor="start">Edfu</text></a>
+<a class="site" href="https://claude.ai/artifact/R1KcBKc14bKtCGdadwmWm2" target="_blank" rel="noopener noreferrer" style="--s: var(--s-kom-ombo);"><circle cx="207.0" cy="277.8" r="6.5" class="dot"/><text class="t-site" x="218" y="282" text-anchor="start">Kom Ombo</text></a>
+<a class="site" href="https://claude.ai/artifact/JTK8UQPrao8JVmKy8Jm3mg" target="_blank" rel="noopener noreferrer" style="--s: var(--s-philae);"><circle cx="202.2" cy="329.0" r="6.5" class="dot"/><text class="t-site" x="213" y="337" text-anchor="start">File</text></a>
+<a class="site" href="https://claude.ai/artifact/45NPzC1hj7feRToDRBRDiE" target="_blank" rel="noopener noreferrer" style="--s: var(--s-abu-simbel);"><circle cx="65.4" cy="531.7" r="6.5" class="dot"/><text class="t-site" x="76" y="536" text-anchor="start">Abu Simbel</text></a>
+<g class="na" transform="translate(276,556)"><path d="M0,-16 L6,4 L0,0 L-6,4 Z"/><text x="0" y="16" text-anchor="middle">N</text></g>
+<path d="M150,582 h54" class="scale"/><path d="M150,578 v8 M204,578 v8" class="scale"/>
+<text class="t-sub" x="177" y="575" text-anchor="middle">50 km</text>
+</svg>
+      </div>
+      <div class="figure">
+        <h3>Luxor (la antigua Tebas)</h3>
+<svg class="inset" viewBox="0 0 300 250" role="img" aria-label="Recuadro de Luxor. En la orilla este, Karnak al norte y el templo de Luxor junto al río, al sur. En la orilla oeste, bajo los acantilados, el templo de Hatshepsut en Deir el-Bahari y, detrás de los acantilados, el Valle de los Reyes.">
+<rect width="300" height="250" class="bgr"/>
+<path d="M18,40 C40,60 62,62 70,70 C80,82 74,110 66,140 C60,170 64,200 58,250 L0,250 L0,40 Z" class="hills"/>
+<path d="M70,70 C80,82 74,110 66,140 C60,170 64,200 58,250" class="cliff"/>
+<text class="t-sub" transform="translate(34,236) rotate(-90)">Acantilados de Tebas</text>
+<path d="M164.8,10.8 L142.7,77.9 L126.6,122.6 L110.5,167.3 L88.4,223.1" class="river wide"/>
+<text class="t-water" x="89" y="194" text-anchor="end">Nilo</text>
+<text class="t-sub" x="12" y="16">Orilla oeste</text>
+<text class="t-sub" x="290" y="16" text-anchor="end">Orilla este</text>
+<a class="site" href="https://claude.ai/artifact/UmCdh2K4RjaCoyfPUAmFUV" target="_blank" rel="noopener noreferrer" style="--s: var(--s-valley);"><circle cx="53.0" cy="77.4" r="6" class="dot"/><text class="t-site" x="29" y="65" text-anchor="start">Valle de los Reyes</text></a>
+<a class="site" href="https://claude.ai/artifact/TusFkeUYdbZd7TZWPpxR5B" target="_blank" rel="noopener noreferrer" style="--s: var(--s-hatshepsut);"><circle cx="63.4" cy="82.3" r="6" class="dot"/><text class="t-site" x="73" y="100" text-anchor="start">Hatshepsut</text><text class="t-sub" x="73" y="114">Deir el-Bahari</text></a>
+<a class="site" href="https://claude.ai/artifact/6Dv3kzuMmGC41bmux3QUHU" target="_blank" rel="noopener noreferrer" style="--s: var(--s-karnak);"><circle cx="165.4" cy="125.3" r="6" class="dot"/><text class="t-site" x="175" y="129" text-anchor="start">Karnak</text></a>
+<a class="site" href="https://claude.ai/artifact/1unJc2wMLQpNTMpiEeyE9w" target="_blank" rel="noopener noreferrer" style="--s: var(--s-luxor);"><circle cx="129.0" cy="168.4" r="6" class="dot"/><text class="t-site" x="139" y="172" text-anchor="start">Templo de Luxor</text></a>
+<path d="M230,236 h40" class="scale"/><path d="M230,232 v8 M270,232 v8" class="scale"/>
+<text class="t-sub" x="250" y="229" text-anchor="middle">2 km</text>
+</svg>
+        <p class="caption">Esquema, posiciones aproximadas. Distancias por carretera: Asuán–Luxor unos 210 km, Luxor–Dendera unos 70 km, Luxor–Abidos unos 170 km, Asuán–Abu Simbel unos 280 km.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="tlTitle">
+    <h2 id="tlTitle">Cuándo se construyeron</h2>
+    <p class="section-note">Las barras macizas son la construcción principal; la parte más clara, añadidos posteriores. Los templos abarcan dos mil años, desde el Reino Medio hasta los últimos ritos paganos en File.</p>
+    <div class="figure">
+      <p class="caption swipe">Desliza de lado para ver toda la línea del tiempo.</p>
+      <div class="tlwrap">
+<svg class="tl" viewBox="0 0 760 440" role="img" aria-label="Línea del tiempo del 2000 a. C. al 600 d. C., con una barra por templo. Karnak, desde hacia el 1950 a. C. hasta época romana; el Valle de los Reyes, hacia 1500–1070 a. C.; el templo de Hatshepsut, hacia 1473–1458 a. C.; el templo de Luxor, desde hacia el 1390 a. C.; Abidos, hacia 1290–1279 a. C.; Abu Simbel, hacia 1264–1244 a. C.; File, desde hacia el 380 a. C. hasta el 537 d. C.; Edfu, 237–57 a. C.; Kom Ombo, desde hacia el 180 a. C. hasta el siglo II d. C.; Dendera, del 54 a. C. hacia el 100 d. C.">
+<rect width="760" height="440" class="bgr"/>
+<rect x="188.4" y="22" width="85.4" height="388" class="era"/>
+<text class="t-era" x="231.1" y="16" text-anchor="middle">Reino Medio</text>
+<rect x="294.8" y="22" width="101.4" height="388" class="era"/>
+<text class="t-era" x="345.5" y="16" text-anchor="middle">Reino Nuevo</text>
+<rect x="481.6" y="22" width="70.0" height="388" class="era"/>
+<text class="t-era" x="516.6" y="16" text-anchor="middle">Época Baja</text>
+<rect x="551.6" y="22" width="63.7" height="388" class="era"/>
+<text class="t-era" x="583.4" y="16" text-anchor="middle">Ptolomeos</text>
+<rect x="615.2" y="22" width="89.6" height="388" class="era"/>
+<text class="t-era" x="660.0" y="16" text-anchor="middle">Roma</text>
+<path d="M200.0,22 V410" class="tick"/>
+<text class="t-sub" x="200.0" y="426" text-anchor="middle">2000 a. C.</text>
+<path d="M305.4,22 V410" class="tick"/>
+<text class="t-sub" x="305.4" y="426" text-anchor="middle">1500 a. C.</text>
+<path d="M410.8,22 V410" class="tick"/>
+<text class="t-sub" x="410.8" y="426" text-anchor="middle">1000 a. C.</text>
+<path d="M516.2,22 V410" class="tick"/>
+<text class="t-sub" x="516.2" y="426" text-anchor="middle">500 a. C.</text>
+<path d="M621.5,22 V410" class="tick"/>
+<text class="t-sub" x="621.5" y="426" text-anchor="middle">1 a. C. | 1 d. C.</text>
+<path d="M726.9,22 V410" class="tick"/>
+<text class="t-sub" x="726.9" y="426" text-anchor="middle">500 d. C.</text>
+<rect x="0" y="42" width="760" height="36" class="zebra"/>
+<rect x="396.0" y="51" width="219.2" height="14" rx="3" style="fill: var(--s-karnak);" class="later"/>
+<a class="site" href="https://claude.ai/artifact/6Dv3kzuMmGC41bmux3QUHU" target="_blank" rel="noopener noreferrer" style="--s: var(--s-karnak);"><rect x="0" y="42" width="760" height="36" class="hit"/><text class="t-site" x="10" y="58">Karnak</text><text class="t-sub" x="10" y="71">h. 1950 a. C. a época romana</text><rect x="210.5" y="51" width="185.5" height="14" rx="3" class="bar"/></a>
+<a class="site" href="https://claude.ai/artifact/UmCdh2K4RjaCoyfPUAmFUV" target="_blank" rel="noopener noreferrer" style="--s: var(--s-valley);"><rect x="0" y="78" width="760" height="36" class="hit"/><text class="t-site" x="10" y="94">Valle de los Reyes</text><text class="t-sub" x="10" y="107">h. 1500–1070 a. C.</text><rect x="305.4" y="87" width="90.6" height="14" rx="3" class="bar"/></a>
+<rect x="0" y="114" width="760" height="36" class="zebra"/>
+<a class="site" href="https://claude.ai/artifact/TusFkeUYdbZd7TZWPpxR5B" target="_blank" rel="noopener noreferrer" style="--s: var(--s-hatshepsut);"><rect x="0" y="114" width="760" height="36" class="hit"/><text class="t-site" x="10" y="130">Hatshepsut</text><text class="t-sub" x="10" y="143">h. 1473–1458 a. C.</text><rect x="311.1" y="123" width="5.0" height="14" rx="3" class="bar"/></a>
+<rect x="365.9" y="159" width="318.9" height="14" rx="3" style="fill: var(--s-luxor);" class="later"/>
+<a class="site" href="https://claude.ai/artifact/1unJc2wMLQpNTMpiEeyE9w" target="_blank" rel="noopener noreferrer" style="--s: var(--s-luxor);"><rect x="0" y="150" width="760" height="36" class="hit"/><text class="t-site" x="10" y="166">Templo de Luxor</text><text class="t-sub" x="10" y="179">h. 1390 a. C. a época romana</text><rect x="328.6" y="159" width="37.3" height="14" rx="3" class="bar"/></a>
+<rect x="0" y="186" width="760" height="36" class="zebra"/>
+<a class="site" href="https://claude.ai/artifact/VhG9PLCwiQZGWnCVCQX7R6" target="_blank" rel="noopener noreferrer" style="--s: var(--s-abydos);"><rect x="0" y="186" width="760" height="36" class="hit"/><text class="t-site" x="10" y="202">Abidos</text><text class="t-sub" x="10" y="215">h. 1290–1279 a. C.</text><rect x="349.6" y="195" width="5.0" height="14" rx="3" class="bar"/></a>
+<a class="site" href="https://claude.ai/artifact/45NPzC1hj7feRToDRBRDiE" target="_blank" rel="noopener noreferrer" style="--s: var(--s-abu-simbel);"><rect x="0" y="222" width="760" height="36" class="hit"/><text class="t-site" x="10" y="238">Abu Simbel</text><text class="t-sub" x="10" y="251">h. 1264–1244 a. C.</text><rect x="355.1" y="231" width="5.0" height="14" rx="3" class="bar"/></a>
+<rect x="0" y="258" width="760" height="36" class="zebra"/>
+<rect x="663.7" y="267" width="71.0" height="14" rx="3" style="fill: var(--s-philae);" class="later"/>
+<a class="site" href="https://claude.ai/artifact/JTK8UQPrao8JVmKy8Jm3mg" target="_blank" rel="noopener noreferrer" style="--s: var(--s-philae);"><rect x="0" y="258" width="760" height="36" class="hit"/><text class="t-site" x="10" y="274">File</text><text class="t-sub" x="10" y="287">h. 380 a. C. – 537 d. C.</text><rect x="541.4" y="267" width="122.2" height="14" rx="3" class="bar"/></a>
+<path d="M704.6,264 v20" class="mark"/><text class="t-sub" x="700.6" y="264" text-anchor="end">últimos jeroglíficos, 394 d. C.</text>
+<a class="site" href="https://claude.ai/artifact/EsBmPiiHuuDSxH5UaWiGaD" target="_blank" rel="noopener noreferrer" style="--s: var(--s-edfu);"><rect x="0" y="294" width="760" height="36" class="hit"/><text class="t-site" x="10" y="310">Edfu</text><text class="t-sub" x="10" y="323">237–57 a. C.</text><rect x="571.6" y="303" width="37.9" height="14" rx="3" class="bar"/></a>
+<rect x="0" y="330" width="760" height="36" class="zebra"/>
+<a class="site" href="https://claude.ai/artifact/R1KcBKc14bKtCGdadwmWm2" target="_blank" rel="noopener noreferrer" style="--s: var(--s-kom-ombo);"><rect x="0" y="330" width="760" height="36" class="hit"/><text class="t-site" x="10" y="346">Kom Ombo</text><text class="t-sub" x="10" y="359">h. 180 a. C. – s. II d. C.</text><rect x="583.6" y="339" width="80.1" height="14" rx="3" class="bar"/></a>
+<a class="site" href="https://claude.ai/artifact/LWoTFA8KaokoPsW3y5foRK" target="_blank" rel="noopener noreferrer" style="--s: var(--s-dendera);"><rect x="0" y="366" width="760" height="36" class="hit"/><text class="t-site" x="10" y="382">Dendera</text><text class="t-sub" x="10" y="395">54 a. C. – 100 d. C.</text><rect x="610.2" y="375" width="32.5" height="14" rx="3" class="bar"/></a>
+</svg>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">Las guías tienen los detalles: plano, notas numeradas y consejos para cada templo.</p>
+</div>

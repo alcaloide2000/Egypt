@@ -60,7 +60,7 @@ iframe { display: block; width: 100%; height: 100%; border: 0; background: var(-
 <header>
   <div>
     <h1 id="title">Guías de los templos del Nilo</h1>
-    <p class="sub" id="sub">Diez guías de templos del Nilo, de Abu Simbel a Abidos, con plano, notas y audioguía, y una guía de los dioses.</p>
+    <p class="sub" id="sub">Diez guías de templos del Nilo, de Abu Simbel a Abidos, con plano, notas y audioguía, una guía de los dioses y un mapa con cronología.</p>
   </div>
   <div class="lang" role="group" aria-label="Idioma">
     <button type="button" id="lang-es" aria-pressed="true">Español</button>
@@ -77,6 +77,7 @@ iframe { display: block; width: 100%; height: 100%; border: 0; background: var(-
 {
   const A = 'https://claude.ai/artifact/';
   const G = [
+    { k: 'map', n: 'Map & timeline', es_n: 'Mapa y cronología', a: '#7a5c2e', en: ['temple-map', 'mapEN'], es: ['mapa-de-templos', 'mapES'] },
     { k: 'abu-simbel', n: 'Abu Simbel', a: '#b5551f', en: ['abu-simbel', '1x954Y6L1mbjz3FA3cZHqc'], es: ['abu-simbel-es', '45NPzC1hj7feRToDRBRDiE', 1] },
     { k: 'philae', n: 'Philae', es_n: 'File', a: '#2e6e77', en: ['philae', 'NPqkTfiqcjS1p5aFeSzGU6'], es: ['philae-es', 'JTK8UQPrao8JVmKy8Jm3mg', 1] },
     { k: 'kom-ombo', n: 'Kom Ombo', a: '#4f6b3a', en: ['kom-ombo', '8QKk33aTGuyvRtCoUqWgSL'], es: ['kom-ombo-es', 'R1KcBKc14bKtCGdadwmWm2', 1] },
@@ -90,8 +91,8 @@ iframe { display: block; width: 100%; height: 100%; border: 0; background: var(-
     { k: 'gods', n: 'Gods', es_n: 'Dioses', a: '#9a7b1c', en: ['gods-of-the-two-lands', 'XwXFmoRfJCzEmt8bgrej2o'], es: ['dioses-de-las-dos-tierras', '2BxeijiRHBny2UkhyPvtsh'] }
   ];
   const T = {
-    en: { title: 'Nile Temple Guides', sub: 'Ten guides to the temples of the Nile, from Abu Simbel to Abydos, with plans, notes and a Spanish audio guide, plus a guide to the gods.', audio: 'English guide. The Spanish version has an audio guide.', noaudio: 'English guide.' },
-    es: { title: 'Guías de los templos del Nilo', sub: 'Diez guías de templos del Nilo, de Abu Simbel a Abidos, con plano, notas y audioguía, y una guía de los dioses.', audio: 'Guía en español, con audioguía.', noaudio: 'Guía en español (sin audioguía).' }
+    en: { title: 'Nile Temple Guides', sub: 'Ten guides to the temples of the Nile, from Abu Simbel to Abydos, with plans, notes and a Spanish audio guide, plus a guide to the gods and a map with a timeline.', audio: 'English guide. The Spanish version has an audio guide.', noaudio: 'English guide.', map: 'Where the temples are and when they were built. Tap a temple to open its guide.' },
+    es: { title: 'Guías de los templos del Nilo', sub: 'Diez guías de templos del Nilo, de Abu Simbel a Abidos, con plano, notas y audioguía, una guía de los dioses y un mapa con cronología.', audio: 'Guía en español, con audioguía.', noaudio: 'Guía en español (sin audioguía).', map: 'Dónde están los templos y cuándo se construyeron. Pulsa un templo para abrir su guía.' }
   };
   const byId = {};
   G.forEach(g => { byId[g.en[1]] = [g.k, 'en']; byId[g.es[1]] = [g.k, 'es']; });
@@ -117,7 +118,7 @@ iframe { display: block; width: 100%; height: 100%; border: 0; background: var(-
     view.src = 'g/' + file + '.html' + (frag || '');
     view.title = g.n;
     const t = T[l];
-    document.getElementById('note').textContent = l === 'es' ? (audio ? t.audio : t.noaudio) : (g.es[2] ? t.audio : t.noaudio);
+    document.getElementById('note').textContent = g.k === 'map' ? t.map : l === 'es' ? (audio ? t.audio : t.noaudio) : (g.es[2] ? t.audio : t.noaudio);
     const h = '#' + g.k + (l === 'en' ? '-en' : '');
     if (push && location.hash !== h) history.replaceState(null, '', h);
     const b = document.getElementById('tab-' + g.k);
@@ -157,7 +158,7 @@ iframe { display: block; width: 100%; height: 100%; border: 0; background: var(-
     d.addEventListener('click', e => {
       const a = e.target.closest && e.target.closest('a[href]');
       if (!a) return;
-      const m = a.href.match(/^https:\/\/claude\.ai\/artifact\/([A-Za-z0-9]+)(#[\w-]+)?/);
+      const m = String(a.href.baseVal !== undefined ? a.href.baseVal : a.href).match(/^https:\/\/claude\.ai\/artifact\/([A-Za-z0-9]+)(#[\w-]+)?/);
       if (m && byId[m[1]]) { e.preventDefault(); open(byId[m[1]][0], byId[m[1]][1], m[2] || '', true); }
     });
   });
