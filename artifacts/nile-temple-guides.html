@@ -60,7 +60,7 @@ iframe { display: block; width: 100%; height: 100%; border: 0; background: var(-
 <header>
   <div>
     <h1 id="title">Guías de los templos del Nilo</h1>
-    <p class="sub" id="sub">Diez guías de templos del Nilo, de Abu Simbel a Abidos, con plano, notas y audioguía.</p>
+    <p class="sub" id="sub">Diez guías de templos del Nilo, de Abu Simbel a Abidos, con plano, notas y audioguía, y una guía de los dioses.</p>
   </div>
   <div class="lang" role="group" aria-label="Idioma">
     <button type="button" id="lang-es" aria-pressed="true">Español</button>
@@ -86,11 +86,12 @@ iframe { display: block; width: 100%; height: 100%; border: 0; background: var(-
     { k: 'karnak', n: 'Karnak', a: '#2f4f8a', en: ['karnak', '3nT4c7GL9wbhSUtZRoBuvH'], es: ['karnak-es', '6Dv3kzuMmGC41bmux3QUHU', 1] },
     { k: 'luxor', n: 'Luxor Temple', es_n: 'Templo de Luxor', a: '#7a3b6b', en: ['luxor-temple', 'Lf4xNhpHbVNyTtevaJ5SF5'], es: ['templo-de-luxor', '1unJc2wMLQpNTMpiEeyE9w', 1] },
     { k: 'dendera', n: 'Dendera', a: '#a0522d', en: ['dendera', 'BZHb4TdCwgpJoeRpJvx5Ah'], es: ['templo-de-dendera', 'LWoTFA8KaokoPsW3y5foRK', 1] },
-    { k: 'abydos', n: 'Abydos', es_n: 'Abidos', a: '#5a4a8a', en: ['abydos', 'VSSyo5qJJy7ndEi8anbRSv'], es: ['templo-de-abidos', 'VhG9PLCwiQZGWnCVCQX7R6', 1] }
+    { k: 'abydos', n: 'Abydos', es_n: 'Abidos', a: '#5a4a8a', en: ['abydos', 'VSSyo5qJJy7ndEi8anbRSv'], es: ['templo-de-abidos', 'VhG9PLCwiQZGWnCVCQX7R6', 1] },
+    { k: 'gods', n: 'Gods', es_n: 'Dioses', a: '#9a7b1c', en: ['gods-of-the-two-lands', 'XwXFmoRfJCzEmt8bgrej2o'], es: ['dioses-de-las-dos-tierras', '2BxeijiRHBny2UkhyPvtsh'] }
   ];
   const T = {
-    en: { title: 'Nile Temple Guides', sub: 'Ten guides to the temples of the Nile, from Abu Simbel to Abydos, with plans, notes and a Spanish audio guide.', audio: 'English guide. The Spanish version has an audio guide.', noaudio: 'English guide.' },
-    es: { title: 'Guías de los templos del Nilo', sub: 'Diez guías de templos del Nilo, de Abu Simbel a Abidos, con plano, notas y audioguía.', audio: 'Guía en español, con audioguía.', noaudio: 'Guía en español (sin audioguía).' }
+    en: { title: 'Nile Temple Guides', sub: 'Ten guides to the temples of the Nile, from Abu Simbel to Abydos, with plans, notes and a Spanish audio guide, plus a guide to the gods.', audio: 'English guide. The Spanish version has an audio guide.', noaudio: 'English guide.' },
+    es: { title: 'Guías de los templos del Nilo', sub: 'Diez guías de templos del Nilo, de Abu Simbel a Abidos, con plano, notas y audioguía, y una guía de los dioses.', audio: 'Guía en español, con audioguía.', noaudio: 'Guía en español (sin audioguía).' }
   };
   const byId = {};
   G.forEach(g => { byId[g.en[1]] = [g.k, 'en']; byId[g.es[1]] = [g.k, 'es']; });
