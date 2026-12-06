@@ -104,6 +104,13 @@
   .ruin { fill: var(--rock); stroke: var(--ink-soft); stroke-width: 1; }
   .col { fill: var(--ink-soft); }
   .foot { margin-top: 2.5rem; font-size: 0.85rem; color: var(--ink-soft); }
+  .audio { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--sun); border-radius: 12px; padding: 1rem 1.1rem 1.1rem; }
+  .audio audio { width: 100%; margin: 0.4rem 0 0.8rem; }
+  .audio ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.3rem 1rem; }
+  .audio button { all: unset; cursor: pointer; display: flex; gap: 0.6rem; width: 100%; box-sizing: border-box; padding: 0.35rem 0.4rem; border-radius: 6px; font-size: 0.9rem; }
+  .audio button:hover, .audio button:focus-visible { background: var(--bg); outline: 1px solid var(--line); }
+  .audio button[aria-current="true"] { background: var(--bg); font-weight: 600; }
+  .audio .at { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-soft); min-width: 2.6rem; padding-top: 0.1rem; }
   /* Gods you can see here */
   .gh { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 0.7rem; }
   .gh li { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--gh); border-radius: 10px; padding: 0.7rem 0.85rem; display: grid; gap: 0.35rem; align-content: start; min-width: 0; }
@@ -121,7 +128,7 @@
   <p class="eyebrow">Alto Egipto · templo de Sobek y Haroeris · h. 180 a. C. – s. II d. C. · día 4 del viaje Alimaña · <a class="lang" href="https://claude.ai/artifact/8QKk33aTGuyvRtCoUqWgSL" target="_blank" rel="noopener noreferrer" hreflang="en">English version ↗</a></p>
   <h1>Kom Ombo, el templo doble</h1>
   <p class="lede">Sobre una colina junto a una curva del Nilo, a unos 45 km al norte de Asuán, los Ptolomeos construyeron un templo para dos dioses a la vez. Está partido por la mitad: la mitad norte es de Haroeris, Horus el Viejo, el halcón; la mitad sur, de Sobek, el cocodrilo. Cada puerta, sala y santuario está duplicado, así que hay dos puertas en cada muro y dos caminos paralelos hacia dos altares.</p>
-  <p class="links"><a href="https://claude.ai/artifact/5LEkwRrpG4KFAx377J5y7k#card-ptolemy6" target="_blank" rel="noopener noreferrer">Ficha de Kom Ombo (en inglés) ↗</a><a href="https://claude.ai/artifact/2BxeijiRHBny2UkhyPvtsh#god-sobek" target="_blank" rel="noopener noreferrer">Sobek en la página de los dioses ↗</a></p>
+  <p class="links"><a href="https://claude.ai/artifact/5LEkwRrpG4KFAx377J5y7k#card-ptolemy6" target="_blank" rel="noopener noreferrer">Ficha de Kom Ombo (en inglés) ↗</a><a href="https://claude.ai/artifact/2BxeijiRHBny2UkhyPvtsh#god-sobek" target="_blank" rel="noopener noreferrer">Sobek en la página de los dioses ↗</a><a href="#audioTitle">Audioguía ↓</a></p>
 
   <div class="pair">
     <article class="card" style="--c: var(--horus);">
@@ -145,6 +152,15 @@
       </dl>
     </article>
   </div>
+
+  <section aria-labelledby="audioTitle">
+    <h2 id="audioTitle">Audioguía</h2>
+    <p class="section-note">Unos cinco minutos en español para escuchar durante la visita: un capítulo sobre los dos dioses y otro para cada número del plano. Pulsa un capítulo para saltar a él. Voz neuronal de Microsoft (Elvira).</p>
+    <div class="audio">
+      <audio id="guia" controls preload="metadata" src="kom-ombo-audioguia.mp3"></audio>
+      <ol id="capitulos"><li><button type="button" data-t="0.0"><span class="at">0:00</span>Bienvenida</button></li><li><button type="button" data-t="28.5"><span class="at">0:28</span>Dos dioses, un templo</button></li><li><button type="button" data-t="61.1"><span class="at">1:01</span>1. La puerta de Ptolomeo XII</button></li><li><button type="button" data-t="79.9"><span class="at">1:19</span>2. La capilla de Hathor</button></li><li><button type="button" data-t="97.1"><span class="at">1:37</span>3. La casa del nacimiento</button></li><li><button type="button" data-t="115.0"><span class="at">1:55</span>4. El patio</button></li><li><button type="button" data-t="139.5"><span class="at">2:19</span>5. La sala hipóstila exterior</button></li><li><button type="button" data-t="165.3"><span class="at">2:45</span>6. La sala hipóstila interior</button></li><li><button type="button" data-t="178.3"><span class="at">2:58</span>7. Tres vestíbulos</button></li><li><button type="button" data-t="194.8"><span class="at">3:14</span>8. Los santuarios gemelos</button></li><li><button type="button" data-t="217.5"><span class="at">3:37</span>9. El corredor interior</button></li><li><button type="button" data-t="228.8"><span class="at">3:48</span>10. Los instrumentos médicos</button></li><li><button type="button" data-t="255.3"><span class="at">4:15</span>11. El nilómetro</button></li><li><button type="button" data-t="272.2"><span class="at">4:32</span>12. El Museo del Cocodrilo</button></li><li><button type="button" data-t="293.7"><span class="at">4:53</span>Despedida</button></li></ol>
+    </div>
+  </section>
 
   <section aria-labelledby="godsTitle" style="--gh: var(--sobek);">
     <h2 id="godsTitle">Dioses que se ven aquí</h2>
@@ -250,3 +266,15 @@
 
   <p class="foot">Forma parte del <a href="https://claude.ai/artifact/5LEkwRrpG4KFAx377J5y7k#tour" target="_blank" rel="noopener noreferrer">Private Alimaña Tour ↗</a> (en inglés). El plano está simplificado; las fechas son aproximadas.</p>
 </div>
+<script>
+(() => {
+  const a = document.getElementById('guia');
+  const bs = [...document.querySelectorAll('#capitulos button')];
+  bs.forEach(b => b.addEventListener('click', () => { a.currentTime = +b.dataset.t; a.play().catch(() => {}); }));
+  a.addEventListener('timeupdate', () => {
+    let cur = 0; bs.forEach((b, i) => { if (a.currentTime >= +b.dataset.t - 0.2) cur = i; });
+    bs.forEach((b, i) => b.setAttribute('aria-current', i === cur && a.currentTime > 0 ? 'true' : 'false'));
+  });
+})();
+</script>
+

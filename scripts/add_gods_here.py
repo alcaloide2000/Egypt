@@ -126,7 +126,7 @@ for (fen, fes), (acc, items) in SITES.items():
     for f, lang in ((fen, 'en'), (fes, 'es')):
         p = A + f + '.html'
         s = open(p).read()
-        s = re.sub(r'\n  /\* Gods you can see here \*/.*?(?=\n</style>)', '', s, flags=re.S)
+        s = re.sub(r'\n  /\* Gods you can see here \*/(?:\n  \.gh[^\n]*)*', '', s)
         s = re.sub(r'  <section aria-labelledby="godsTitle".*?</section>\n\n', '', s, flags=re.S)
         for r in [x for it in items for x in it[3]]:
             rid = r[0] if isinstance(r, tuple) else r

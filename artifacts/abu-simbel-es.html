@@ -99,6 +99,13 @@
   .tip p { font-size: 0.9rem; color: var(--ink-soft); }
   .eyebrow a.lang { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); letter-spacing: 0.06em; }
   .foot { margin-top: 2.5rem; font-size: 0.85rem; color: var(--ink-soft); }
+  .audio { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--sun); border-radius: 12px; padding: 1rem 1.1rem 1.1rem; }
+  .audio audio { width: 100%; margin: 0.4rem 0 0.8rem; }
+  .audio ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.3rem 1rem; }
+  .audio button { all: unset; cursor: pointer; display: flex; gap: 0.6rem; width: 100%; box-sizing: border-box; padding: 0.35rem 0.4rem; border-radius: 6px; font-size: 0.9rem; }
+  .audio button:hover, .audio button:focus-visible { background: var(--bg); outline: 1px solid var(--line); }
+  .audio button[aria-current="true"] { background: var(--bg); font-weight: 600; }
+  .audio .at { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-soft); min-width: 2.6rem; padding-top: 0.1rem; }
   /* Gods you can see here */
   .gh { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 0.7rem; }
   .gh li { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--gh); border-radius: 10px; padding: 0.7rem 0.85rem; display: grid; gap: 0.35rem; align-content: start; min-width: 0; }
@@ -114,7 +121,7 @@
   <p class="eyebrow">Nubia · Ramsés II · h. 1264–1244 a. C. · día 2 del viaje Alimaña · <a class="lang" href="https://claude.ai/artifact/1x954Y6L1mbjz3FA3cZHqc" target="_blank" rel="noopener noreferrer" hreflang="en">English version ↗</a></p>
   <h1>Abu Simbel, dos templos</h1>
   <p class="lede">Ramsés II mandó excavar dos templos directamente en los acantilados de arenisca sobre el Nilo, cerca de la frontera sur de Egipto: uno grande para los dioses del Estado y para él mismo, y otro más pequeño para la diosa Hathor y su reina Nefertari. Los dos miran al este, así que el sol naciente ilumina sus fachadas. En los años sesenta se cortaron en bloques y se reconstruyeron más arriba, fuera del alcance del lago Nasser.</p>
-  <p class="links"><a href="https://claude.ai/artifact/5LEkwRrpG4KFAx377J5y7k#card-abusimbel" target="_blank" rel="noopener noreferrer">Ficha de Abu Simbel (en inglés) ↗</a><a href="https://claude.ai/artifact/5LEkwRrpG4KFAx377J5y7k#card-ramesses2" target="_blank" rel="noopener noreferrer">Ramsés II (en inglés) ↗</a></p>
+  <p class="links"><a href="https://claude.ai/artifact/5LEkwRrpG4KFAx377J5y7k#card-abusimbel" target="_blank" rel="noopener noreferrer">Ficha de Abu Simbel (en inglés) ↗</a><a href="https://claude.ai/artifact/5LEkwRrpG4KFAx377J5y7k#card-ramesses2" target="_blank" rel="noopener noreferrer">Ramsés II (en inglés) ↗</a><a href="#audioTitle">Audioguía ↓</a></p>
 
   <div class="pair">
     <article class="card" style="--c: var(--great);">
@@ -138,6 +145,15 @@
       </dl>
     </article>
   </div>
+
+  <section aria-labelledby="audioTitle">
+    <h2 id="audioTitle">Audioguía</h2>
+    <p class="section-note">Unos siete minutos y medio en español para escuchar durante la visita: un capítulo para cada número de los dos planos, otro sobre el lugar y otro sobre el rescate. Pulsa un capítulo para saltar a él. Voz neuronal de Microsoft (Elvira).</p>
+    <div class="audio">
+      <audio id="guia" controls preload="metadata" src="abu-simbel-audioguia.mp3"></audio>
+      <ol id="capitulos"><li><button type="button" data-t="0.0"><span class="at">0:00</span>Bienvenida</button></li><li><button type="button" data-t="36.0"><span class="at">0:36</span>El lugar hoy</button></li><li><button type="button" data-t="67.5"><span class="at">1:07</span>Templo Mayor. 1. Cuatro colosos de Ramsés</button></li><li><button type="button" data-t="94.7"><span class="at">1:34</span>2. El coloso roto</button></li><li><button type="button" data-t="125.8"><span class="at">2:05</span>3. Ra-Horajti sobre la puerta</button></li><li><button type="button" data-t="149.3"><span class="at">2:29</span>4. Los babuinos de arriba</button></li><li><button type="button" data-t="170.2"><span class="at">2:50</span>5. La sala de los pilares osiríacos</button></li><li><button type="button" data-t="191.6"><span class="at">3:11</span>6. La batalla de Qadesh</button></li><li><button type="button" data-t="222.1"><span class="at">3:42</span>7. Salas laterales</button></li><li><button type="button" data-t="237.4"><span class="at">3:57</span>8. La segunda sala</button></li><li><button type="button" data-t="254.5"><span class="at">4:14</span>9. El vestíbulo</button></li><li><button type="button" data-t="266.9"><span class="at">4:26</span>10. El santuario y el sol</button></li><li><button type="button" data-t="297.8"><span class="at">4:57</span>Templo Menor. 1. Seis estatuas de pie</button></li><li><button type="button" data-t="319.1"><span class="at">5:19</span>2. Una reina tan alta como el rey</button></li><li><button type="button" data-t="339.6"><span class="at">5:39</span>3. La sala de los pilares hathóricos</button></li><li><button type="button" data-t="358.1"><span class="at">5:58</span>4. Nefertari coronada por las diosas</button></li><li><button type="button" data-t="372.5"><span class="at">6:12</span>5. Hathor como vaca</button></li><li><button type="button" data-t="386.2"><span class="at">6:26</span>Perdidos, encontrados y salvados</button></li><li><button type="button" data-t="424.8"><span class="at">7:04</span>Despedida</button></li></ol>
+    </div>
+  </section>
 
   <section aria-labelledby="godsTitle" style="--gh: var(--great);">
     <h2 id="godsTitle">Dioses que se ven aquí</h2>
@@ -344,3 +360,15 @@
 
   <p class="foot">Forma parte del <a href="https://claude.ai/artifact/5LEkwRrpG4KFAx377J5y7k#tour" target="_blank" rel="noopener noreferrer">Private Alimaña Tour ↗</a> (en inglés). Los planos están simplificados; las fechas son aproximadas.</p>
 </div>
+<script>
+(() => {
+  const a = document.getElementById('guia');
+  const bs = [...document.querySelectorAll('#capitulos button')];
+  bs.forEach(b => b.addEventListener('click', () => { a.currentTime = +b.dataset.t; a.play().catch(() => {}); }));
+  a.addEventListener('timeupdate', () => {
+    let cur = 0; bs.forEach((b, i) => { if (a.currentTime >= +b.dataset.t - 0.2) cur = i; });
+    bs.forEach((b, i) => b.setAttribute('aria-current', i === cur && a.currentTime > 0 ? 'true' : 'false'));
+  });
+})();
+</script>
+
