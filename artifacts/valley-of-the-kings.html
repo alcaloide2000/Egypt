@@ -103,6 +103,15 @@
   .ruin { fill: var(--rock); stroke: var(--ink-soft); stroke-width: 1; }
   .col { fill: var(--ink-soft); }
   .foot { margin-top: 2.5rem; font-size: 0.85rem; color: var(--ink-soft); }
+  /* Gods you can see here */
+  .gh { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 0.7rem; }
+  .gh li { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--gh); border-radius: 10px; padding: 0.7rem 0.85rem; display: grid; gap: 0.35rem; align-content: start; min-width: 0; }
+  .gh .gh-name { font-family: var(--display); font-weight: 600; font-size: 1.1rem; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); justify-self: start; }
+  .gh .gh-name:hover, .gh .gh-name:focus-visible { border-bottom-color: currentColor; }
+  .gh p { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
+  .gh .gh-at { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft); }
+  .gh .gh-at a { min-width: 1.6rem; height: 1.6rem; padding: 0 0.45rem; border-radius: 999px; background: var(--ink); color: var(--panel); display: inline-grid; place-items: center; text-decoration: none; }
+  .gh .gh-at a:hover, .gh .gh-at a:focus-visible { background: var(--gh); }
 </style>
 
 <div class="page">
@@ -133,6 +142,20 @@
       </dl>
     </article>
   </div>
+
+  <section aria-labelledby="godsTitle" style="--gh: var(--kv);">
+    <h2 id="godsTitle">Gods you can see here</h2>
+    <p class="section-note">The gods carved and painted here, and where to find them. Each name opens that god on the gods page; the numbers jump to the numbered notes.</p>
+    <ul class="gh">
+      <li><a class="gh-name" href="https://claude.ai/artifact/XwXFmoRfJCzEmt8bgrej2o#god-ra" target="_blank" rel="noopener noreferrer">Ra ↗</a><p>The sun god sailing through the night hours on the tomb walls, ram-headed in the underworld.</p><p class="gh-at">See <a href="#booksTitle">Books ↓</a> <a href="#kv2Title">KV2 ↓</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/XwXFmoRfJCzEmt8bgrej2o#god-nut" target="_blank" rel="noopener noreferrer">Nut ↗</a><p>Stretched across the burial-chamber ceilings of Ramesses VI and Ramesses IV.</p><p class="gh-at">See <a href="#kv-3" aria-label="Note 3">3</a> <a href="#kv-7" aria-label="Note 7">7</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/XwXFmoRfJCzEmt8bgrej2o#god-osiris" target="_blank" rel="noopener noreferrer">Osiris ↗</a><p>King of the dead: he embraces Tutankhamun on his chamber wall, and Merneptah is carved as Osiris on his sarcophagus lid.</p><p class="gh-at">See <a href="#kv-2" aria-label="Note 2">2</a> <a href="#kv-6" aria-label="Note 6">6</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/XwXFmoRfJCzEmt8bgrej2o#god-isis" target="_blank" rel="noopener noreferrer">Isis ↗</a><p>With her sister Nephthys, worshipping the sun disk at the entrance of KV2.</p><p class="gh-at">See <a href="#kv2Title">KV2 ↓</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/XwXFmoRfJCzEmt8bgrej2o#god-nephthys" target="_blank" rel="noopener noreferrer">Nephthys ↗</a><p>With Isis at the entrance of KV2: the two sisters who mourned Osiris.</p><p class="gh-at">See <a href="#kv2Title">KV2 ↓</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/XwXFmoRfJCzEmt8bgrej2o#god-hathor" target="_blank" rel="noopener noreferrer">Hathor ↗</a><p>Welcomes Tutankhamun on a wall of his burial chamber.</p><p class="gh-at">See <a href="#kv-2" aria-label="Note 2">2</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/XwXFmoRfJCzEmt8bgrej2o#god-anubis" target="_blank" rel="noopener noreferrer">Anubis ↗</a><p>The jackal god of embalming, beside Tutankhamun on his chamber wall.</p><p class="gh-at">See <a href="#kv-2" aria-label="Note 2">2</a></p></li>
+    </ul>
+  </section>
 
   <section aria-labelledby="tombTitle" style="--c: var(--kv);">
     <h2 id="tombTitle">How a royal tomb works</h2>

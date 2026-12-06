@@ -99,6 +99,15 @@
   .tip p { font-size: 0.9rem; color: var(--ink-soft); }
   .eyebrow a.lang { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); letter-spacing: 0.06em; }
   .foot { margin-top: 2.5rem; font-size: 0.85rem; color: var(--ink-soft); }
+  /* Gods you can see here */
+  .gh { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 0.7rem; }
+  .gh li { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--gh); border-radius: 10px; padding: 0.7rem 0.85rem; display: grid; gap: 0.35rem; align-content: start; min-width: 0; }
+  .gh .gh-name { font-family: var(--display); font-weight: 600; font-size: 1.1rem; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); justify-self: start; }
+  .gh .gh-name:hover, .gh .gh-name:focus-visible { border-bottom-color: currentColor; }
+  .gh p { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
+  .gh .gh-at { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft); }
+  .gh .gh-at a { min-width: 1.6rem; height: 1.6rem; padding: 0 0.45rem; border-radius: 999px; background: var(--ink); color: var(--panel); display: inline-grid; place-items: center; text-decoration: none; }
+  .gh .gh-at a:hover, .gh .gh-at a:focus-visible { background: var(--gh); }
 </style>
 
 <div class="page">
@@ -129,6 +138,20 @@
       </dl>
     </article>
   </div>
+
+  <section aria-labelledby="godsTitle" style="--gh: var(--great);">
+    <h2 id="godsTitle">Dioses que se ven aquí</h2>
+    <p class="section-note">Los dioses tallados y pintados aquí, y dónde encontrarlos. Cada nombre abre ese dios en la página de los dioses; los números llevan a las notas numeradas.</p>
+    <ul class="gh">
+      <li><a class="gh-name" href="https://claude.ai/artifact/2BxeijiRHBny2UkhyPvtsh#god-ra" target="_blank" rel="noopener noreferrer">Ra ↗</a><p>Ra-Horajti, con cabeza de halcón, en el nicho sobre la puerta del Gran Templo, y sentado en el santuario.</p><p class="gh-at">Gran Templo <a href="#gt-3" aria-label="Nota 3">3</a> <a href="#gt-10" aria-label="Nota 10">10</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/2BxeijiRHBny2UkhyPvtsh#god-amun" target="_blank" rel="noopener noreferrer">Amón ↗</a><p>Amón-Ra, una de las cuatro estatuas sentadas del santuario.</p><p class="gh-at">Gran Templo <a href="#gt-10" aria-label="Nota 10">10</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/2BxeijiRHBny2UkhyPvtsh#god-ptah" target="_blank" rel="noopener noreferrer">Ptah ↗</a><p>Ptah, la estatua del santuario a la que nunca llega el sol.</p><p class="gh-at">Gran Templo <a href="#gt-10" aria-label="Nota 10">10</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/2BxeijiRHBny2UkhyPvtsh#god-osiris" target="_blank" rel="noopener noreferrer">Osiris ↗</a><p>Ramsés como Osiris, con los brazos cruzados, en los pilares de la primera sala.</p><p class="gh-at">Gran Templo <a href="#gt-5" aria-label="Nota 5">5</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/2BxeijiRHBny2UkhyPvtsh#god-maat" target="_blank" rel="noopener noreferrer">Maat ↗</a><p>Una pequeña figura junto a Ra-Horajti sobre la puerta, parte del nombre del rey.</p><p class="gh-at">Gran Templo <a href="#gt-3" aria-label="Nota 3">3</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/2BxeijiRHBny2UkhyPvtsh#god-hathor" target="_blank" rel="noopener noreferrer">Hathor ↗</a><p>Su rostro en los pilares del Templo Pequeño y Hathor como vaca en su santuario.</p><p class="gh-at">Templo Pequeño <a href="#st-3" aria-label="Nota 3">3</a> <a href="#st-5" aria-label="Nota 5">5</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/2BxeijiRHBny2UkhyPvtsh#god-isis" target="_blank" rel="noopener noreferrer">Isis ↗</a><p>Con Hathor, corona a Nefertari en el Templo Pequeño.</p><p class="gh-at">Templo Pequeño <a href="#st-4" aria-label="Nota 4">4</a></p></li>
+    </ul>
+  </section>
 
   <section aria-labelledby="mapTitle">
     <h2 id="mapTitle">El lugar hoy</h2>

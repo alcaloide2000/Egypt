@@ -116,6 +116,15 @@
   .ruin { fill: var(--rock); stroke: var(--ink-soft); stroke-width: 1; }
   .col { fill: var(--ink-soft); }
   .foot { margin-top: 2.5rem; font-size: 0.85rem; color: var(--ink-soft); }
+  /* Gods you can see here */
+  .gh { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 0.7rem; }
+  .gh li { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--gh); border-radius: 10px; padding: 0.7rem 0.85rem; display: grid; gap: 0.35rem; align-content: start; min-width: 0; }
+  .gh .gh-name { font-family: var(--display); font-weight: 600; font-size: 1.1rem; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); justify-self: start; }
+  .gh .gh-name:hover, .gh .gh-name:focus-visible { border-bottom-color: currentColor; }
+  .gh p { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
+  .gh .gh-at { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft); }
+  .gh .gh-at a { min-width: 1.6rem; height: 1.6rem; padding: 0 0.45rem; border-radius: 999px; background: var(--ink); color: var(--panel); display: inline-grid; place-items: center; text-decoration: none; }
+  .gh .gh-at a:hover, .gh .gh-at a:focus-visible { background: var(--gh); }
 </style>
 
 <div class="page">
@@ -169,6 +178,19 @@
       <audio id="guia" controls preload="metadata" src="edfu-audioguia.mp3"></audio>
       <ol id="capitulos"><li><button type="button" data-t="0.0"><span class="at">0:00</span>Bienvenida</button></li><li><button type="button" data-t="42.2"><span class="at">0:42</span>1. La casa del nacimiento</button></li><li><button type="button" data-t="66.8"><span class="at">1:06</span>2. El pilono</button></li><li><button type="button" data-t="187.6"><span class="at">3:07</span>3. Los halcones de granito</button></li><li><button type="button" data-t="209.2"><span class="at">3:29</span>4. El patio de las ofrendas</button></li><li><button type="button" data-t="233.2"><span class="at">3:53</span>5. La sala hipóstila exterior</button></li><li><button type="button" data-t="257.4"><span class="at">4:17</span>Las columnas y el arte</button></li><li><button type="button" data-t="370.1"><span class="at">6:10</span>6. La sala hipóstila interior</button></li><li><button type="button" data-t="393.3"><span class="at">6:33</span>7. La sala de las ofrendas y las escaleras</button></li><li><button type="button" data-t="417.0"><span class="at">6:57</span>8. La capilla del Año Nuevo</button></li><li><button type="button" data-t="439.4"><span class="at">7:19</span>9. El santuario</button></li><li><button type="button" data-t="469.1"><span class="at">7:49</span>10. Las capillas alrededor del santuario</button></li><li><button type="button" data-t="489.9"><span class="at">8:09</span>11. Horus contra Set</button></li><li><button type="button" data-t="517.4"><span class="at">8:37</span>12. El nilómetro</button></li><li><button type="button" data-t="535.3"><span class="at">8:55</span>La Fiesta del Hermoso Encuentro</button></li><li><button type="button" data-t="570.7"><span class="at">9:30</span>Despedida</button></li></ol>
     </div>
+  </section>
+
+  <section aria-labelledby="godsTitle" style="--gh: var(--horus);">
+    <h2 id="godsTitle">Dioses que se ven aquí</h2>
+    <p class="section-note">Los dioses tallados y pintados aquí, y dónde encontrarlos. Cada nombre abre ese dios en la página de los dioses; los números llevan a las notas numeradas.</p>
+    <ul class="gh">
+      <li><a class="gh-name" href="https://claude.ai/artifact/2BxeijiRHBny2UkhyPvtsh#god-horus" target="_blank" rel="noopener noreferrer">Horus ↗</a><p>En todas partes: los halcones de granito de la puerta, la escena de castigo del pilono y el naos del santuario.</p><p class="gh-at">Ver <a href="#ed-2" aria-label="Nota 2">2</a> <a href="#ed-3" aria-label="Nota 3">3</a> <a href="#ed-9" aria-label="Nota 9">9</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/2BxeijiRHBny2UkhyPvtsh#god-hathor" target="_blank" rel="noopener noreferrer">Hathor ↗</a><p>Su esposa, que llegaba en barco desde Dendera a visitarle; amamanta a su hijo en la casa del nacimiento.</p><p class="gh-at">Ver <a href="#ed-1" aria-label="Nota 1">1</a> <a href="#meetTitle">Fiesta ↓</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/2BxeijiRHBny2UkhyPvtsh#god-bes" target="_blank" rel="noopener noreferrer">Bes ↗</a><p>Hace muecas desde lo alto de las columnas de la casa del nacimiento, protegiendo a la madre y al niño.</p><p class="gh-at">Ver <a href="#ed-1" aria-label="Nota 1">1</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/2BxeijiRHBny2UkhyPvtsh#god-seth" target="_blank" rel="noopener noreferrer">Set ↗</a><p>El pequeño hipopótamo que Horus arponea en el pasillo que rodea el templo.</p><p class="gh-at">Ver <a href="#ed-11" aria-label="Nota 11">11</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/2BxeijiRHBny2UkhyPvtsh#god-osiris" target="_blank" rel="noopener noreferrer">Osiris ↗</a><p>Vengado por su hijo en el Triunfo de Horus, con una capilla detrás del santuario.</p><p class="gh-at">Ver <a href="#ed-10" aria-label="Nota 10">10</a> <a href="#ed-11" aria-label="Nota 11">11</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/2BxeijiRHBny2UkhyPvtsh#god-nut" target="_blank" rel="noopener noreferrer">Nut ↗</a><p>La diosa del cielo en el techo de la capilla del Año Nuevo.</p><p class="gh-at">Ver <a href="#ed-8" aria-label="Nota 8">8</a></p></li>
+    </ul>
   </section>
 
   <section aria-labelledby="planTitle" style="--c: var(--horus);">

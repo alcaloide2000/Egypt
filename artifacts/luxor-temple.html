@@ -104,6 +104,15 @@
   .col { fill: var(--ink-soft); }
   .foot { margin-top: 2.5rem; font-size: 0.85rem; color: var(--ink-soft); }
   .mk:hover circle, .mk:focus-visible circle { fill: var(--lux); }
+  /* Gods you can see here */
+  .gh { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 0.7rem; }
+  .gh li { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--gh); border-radius: 10px; padding: 0.7rem 0.85rem; display: grid; gap: 0.35rem; align-content: start; min-width: 0; }
+  .gh .gh-name { font-family: var(--display); font-weight: 600; font-size: 1.1rem; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); justify-self: start; }
+  .gh .gh-name:hover, .gh .gh-name:focus-visible { border-bottom-color: currentColor; }
+  .gh p { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
+  .gh .gh-at { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft); }
+  .gh .gh-at a { min-width: 1.6rem; height: 1.6rem; padding: 0 0.45rem; border-radius: 999px; background: var(--ink); color: var(--panel); display: inline-grid; place-items: center; text-decoration: none; }
+  .gh .gh-at a:hover, .gh .gh-at a:focus-visible { background: var(--gh); }
 </style>
 
 <div class="page">
@@ -134,6 +143,15 @@
       </dl>
     </article>
   </div>
+
+  <section aria-labelledby="godsTitle" style="--gh: var(--lux);">
+    <h2 id="godsTitle">Gods you can see here</h2>
+    <p class="section-note">The gods carved and painted here, and where to find them. Each name opens that god on the gods page; the numbers jump to the numbered notes.</p>
+    <ul class="gh">
+      <li><a class="gh-name" href="https://claude.ai/artifact/XwXFmoRfJCzEmt8bgrej2o#god-amun" target="_blank" rel="noopener noreferrer">Amun ↗</a><p>The temple is his: the triple shrine he shares with Mut and Khonsu, the Opet reliefs, his barque shrine and sanctuary.</p><p class="gh-at">See <a href="#lu-4" aria-label="Note 4">4</a> <a href="#lu-6" aria-label="Note 6">6</a> <a href="#lu-10" aria-label="Note 10">10</a> <a href="#lu-12" aria-label="Note 12">12</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/XwXFmoRfJCzEmt8bgrej2o#god-khnum" target="_blank" rel="noopener noreferrer">Khnum ↗</a><p>Shaping Amenhotep III on his potter's wheel in the birth room.</p><p class="gh-at">See <a href="#lu-11" aria-label="Note 11">11</a></p></li>
+    </ul>
+  </section>
 
   <section aria-labelledby="planTitle" style="--c: var(--lux);">
     <h2 id="planTitle">From the avenue to the sanctuary</h2>

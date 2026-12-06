@@ -104,6 +104,15 @@
   .col { fill: var(--ink-soft); }
   .foot { margin-top: 2.5rem; font-size: 0.85rem; color: var(--ink-soft); }
   .mk:hover circle, .mk:focus-visible circle { fill: var(--hat2); }
+  /* Gods you can see here */
+  .gh { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 0.7rem; }
+  .gh li { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--gh); border-radius: 10px; padding: 0.7rem 0.85rem; display: grid; gap: 0.35rem; align-content: start; min-width: 0; }
+  .gh .gh-name { font-family: var(--display); font-weight: 600; font-size: 1.1rem; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); justify-self: start; }
+  .gh .gh-name:hover, .gh .gh-name:focus-visible { border-bottom-color: currentColor; }
+  .gh p { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
+  .gh .gh-at { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft); }
+  .gh .gh-at a { min-width: 1.6rem; height: 1.6rem; padding: 0 0.45rem; border-radius: 999px; background: var(--ink); color: var(--panel); display: inline-grid; place-items: center; text-decoration: none; }
+  .gh .gh-at a:hover, .gh .gh-at a:focus-visible { background: var(--gh); }
 </style>
 
 <div class="page">
@@ -134,6 +143,18 @@
       </dl>
     </article>
   </div>
+
+  <section aria-labelledby="godsTitle" style="--gh: var(--hat2);">
+    <h2 id="godsTitle">Gods you can see here</h2>
+    <p class="section-note">The gods carved and painted here, and where to find them. Each name opens that god on the gods page; the numbers jump to the numbered notes.</p>
+    <ul class="gh">
+      <li><a class="gh-name" href="https://claude.ai/artifact/XwXFmoRfJCzEmt8bgrej2o#god-hathor" target="_blank" rel="noopener noreferrer">Hathor ↗</a><p>Lady of the temple: her face crowns every column of the pronaos, and her statue lived in the sanctuary.</p><p class="gh-at">See <a href="#dn-5" aria-label="Note 5">5</a> <a href="#dn-8" aria-label="Note 8">8</a> <a href="#hathorTitle">Hathor ↓</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/XwXFmoRfJCzEmt8bgrej2o#god-nut" target="_blank" rel="noopener noreferrer">Nut ↗</a><p>Stretched across the astronomical ceiling, swallowing the sun and giving birth to it.</p><p class="gh-at">See <a href="#dn-6" aria-label="Note 6">6</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/XwXFmoRfJCzEmt8bgrej2o#god-horus" target="_blank" rel="noopener noreferrer">Horus ↗</a><p>Hathor's husband, father of the child Ihy celebrated in the birth houses.</p><p class="gh-at">See <a href="#dn-2" aria-label="Note 2">2</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/XwXFmoRfJCzEmt8bgrej2o#god-bes" target="_blank" rel="noopener noreferrer">Bes ↗</a><p>On the walls of the Roman birth house, protecting mothers and babies.</p><p class="gh-at">See <a href="#dn-2" aria-label="Note 2">2</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/XwXFmoRfJCzEmt8bgrej2o#god-osiris" target="_blank" rel="noopener noreferrer">Osiris ↗</a><p>His mysteries were celebrated in the roof chapels.</p><p class="gh-at">See <a href="#dn-11" aria-label="Note 11">11</a></p></li>
+    </ul>
+  </section>
 
   <section aria-labelledby="planTitle" style="--c: var(--hat2);">
     <h2 id="planTitle">Around and inside the temple</h2>
@@ -203,6 +224,17 @@
     <div class="tips" style="margin-top: 1rem;"><div class="tip"><h3>A Babylonian sky in Egypt</h3><p>The twelve signs of the zodiac came to Egypt from Babylon through the Greeks; here they mix with Egyptian star figures like the hippopotamus and the bull&#39;s leg (the Great Bear) and the 36 decans, the star groups that told the hours of the night.</p></div><div class="tip"><h3>Held up by goddesses</h3><p>The round disc of sky is held up by four standing goddesses and eight falcon-headed spirits, a way of drawing the heavens as a dome resting on supports.</p></div><div class="tip"><h3>A date in the stars</h3><p>Two eclipses are shown on it; astronomers have matched them to 52 and 51 BC, so the zodiac was carved in the time of Cleopatra.</p></div><div class="tip"><h3>Taken to Paris</h3><p>In 1821 the Frenchman Lelorrain cut it out with saws and gunpowder and shipped it to France. It is in the Louvre; the plaster cast on the roof shows where it was.</p></div></div>
   </section>
 
+  <section aria-labelledby="carvingTitle" style="--c: var(--great);">
+    <h2 id="carvingTitle">How the reliefs were carved</h2>
+    <p class="section-note">Every figure and hieroglyph on these walls, from the Hathor columns to Cleopatra's portrait, went through the same stages before a single cut was made in the stone.</p>
+    <div class="tips">
+      <div class="tip"><h3>Sketched first</h3><p>Draftsmen squared the smoothed wall with a grid and laid out the scene in red ochre paint, copying a master drawing; a senior artist then went over it in black, correcting proportions and adding detail before any carving began.</p></div>
+      <div class="tip"><h3>Two kinds of relief</h3><p>On sunlit outer walls, like Cleopatra's (stop 12), carvers used sunk relief: the outline is cut down into the stone, so strong sunlight throws a sharp shadow that reads clearly from a distance. Inside the dimmer pronaos, they used raised relief instead, cutting the background away so the Hathor columns and ceiling figures stand proud of the wall — easier to read up close, by lamplight.</p></div>
+      <div class="tip"><h3>Chisel and mallet</h3><p>Stone was cut with copper or bronze chisels struck by a wooden mallet, a technique already a thousand years old by Cleopatra's time; harder iron tools were also available by now, letting carvers work Dendera's sandstone to fine, crisp detail. The carving went straight into that stone, not into a plaster coating — a thin gypsum wash was added only afterwards, to smooth the surface and prime it for paint.</p></div>
+      <div class="tip"><h3>Painted last</h3><p>Every relief, inside and out, was finished with mineral pigments — ochre reds and yellows, powdered malachite green, azurite blue. It is why the astronomical ceiling (stop 6) still had such vivid colour waiting under its centuries of soot when restorers finally cleaned it.</p></div>
+    </div>
+  </section>
+
   <section aria-labelledby="hathorTitle" style="--c: var(--great);">
     <h2 id="hathorTitle">Hathor, the golden one</h2>
     <div class="tips"><div class="tip"><h3>The golden one</h3><p>Hathor was the goddess of love, music, dance, joy and drunkenness, the &#39;Golden One&#39;. She was shown as a woman with cow&#39;s horns and a sun disk, as a cow, or as a face with cow&#39;s ears, as on the columns here.</p></div><div class="tip"><h3>Eye of Ra</h3><p>In one myth the sun god sent her as his fierce Eye to punish rebellious humans; she was calmed only with beer dyed red to look like blood. Her festivals included a feast of drunkenness to remember it.</p></div><div class="tip"><h3>The Beautiful Meeting</h3><p>Every summer Hathor&#39;s statue sailed upriver from Dendera to Edfu to visit her husband Horus, a festival of two weeks. Their child was Ihy, the young musician god celebrated in the birth houses.</p></div><div class="tip"><h3>Music for the goddess</h3><p>The sistrum, a sacred rattle, and the menat necklace were her instruments. The capitals of the columns imitate the sistrum, so the whole pronaos is a hall of music in stone.</p></div></div>
@@ -236,3 +268,4 @@
 
   <p class="foot">Part of <a href="https://claude.ai/artifact/5LEkwRrpG4KFAx377J5y7k#tour" target="_blank" rel="noopener noreferrer">the Private Alimaña Tour ↗</a>. The plan is schematic; dates are approximate.</p>
 </div>
+

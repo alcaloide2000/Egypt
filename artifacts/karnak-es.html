@@ -111,6 +111,15 @@
   .col { fill: var(--ink-soft); }
   .foot { margin-top: 2.5rem; font-size: 0.85rem; color: var(--ink-soft); }
   .mk:hover circle, .mk:focus-visible circle { fill: var(--amun); }
+  /* Gods you can see here */
+  .gh { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 0.7rem; }
+  .gh li { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--gh); border-radius: 10px; padding: 0.7rem 0.85rem; display: grid; gap: 0.35rem; align-content: start; min-width: 0; }
+  .gh .gh-name { font-family: var(--display); font-weight: 600; font-size: 1.1rem; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); justify-self: start; }
+  .gh .gh-name:hover, .gh .gh-name:focus-visible { border-bottom-color: currentColor; }
+  .gh p { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
+  .gh .gh-at { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft); }
+  .gh .gh-at a { min-width: 1.6rem; height: 1.6rem; padding: 0 0.45rem; border-radius: 999px; background: var(--ink); color: var(--panel); display: inline-grid; place-items: center; text-decoration: none; }
+  .gh .gh-at a:hover, .gh .gh-at a:focus-visible { background: var(--gh); }
 </style>
 
 <div class="page">
@@ -149,6 +158,16 @@
       <audio id="guia" controls preload="metadata" src="karnak-audioguia.mp3"></audio>
       <ol id="capitulos"><li><button type="button" data-t="0.0"><span class="at">0:00</span>Bienvenida</button></li><li><button type="button" data-t="49.1"><span class="at">0:49</span>1. El muelle y la avenida de carneros</button></li><li><button type="button" data-t="74.9"><span class="at">1:14</span>2. El primer pilono</button></li><li><button type="button" data-t="100.5"><span class="at">1:40</span>3. El gran patio</button></li><li><button type="button" data-t="141.0"><span class="at">2:21</span>4. El segundo pilono</button></li><li><button type="button" data-t="166.6"><span class="at">2:46</span>5. La gran sala hipóstila</button></li><li><button type="button" data-t="230.1"><span class="at">3:50</span>6. El obelisco de Tutmosis primero</button></li><li><button type="button" data-t="253.7"><span class="at">4:13</span>7. El obelisco de Hatshepsut</button></li><li><button type="button" data-t="287.5"><span class="at">4:47</span>8. El santuario de granito</button></li><li><button type="button" data-t="312.7"><span class="at">5:12</span>9. El patio del Reino Medio</button></li><li><button type="button" data-t="334.5"><span class="at">5:34</span>10. El Aj-menu</button></li><li><button type="button" data-t="360.4"><span class="at">6:00</span>11. El Lago Sagrado</button></li><li><button type="button" data-t="386.0"><span class="at">6:26</span>12. El museo al aire libre</button></li><li><button type="button" data-t="413.4"><span class="at">6:53</span>Despedida</button></li></ol>
     </div>
+  </section>
+
+  <section aria-labelledby="godsTitle" style="--gh: var(--amun);">
+    <h2 id="godsTitle">Dioses que se ven aquí</h2>
+    <p class="section-note">Los dioses tallados y pintados aquí, y dónde encontrarlos. Cada nombre abre ese dios en la página de los dioses; los números llevan a las notas numeradas.</p>
+    <ul class="gh">
+      <li><a class="gh-name" href="https://claude.ai/artifact/2BxeijiRHBny2UkhyPvtsh#god-amun" target="_blank" rel="noopener noreferrer">Amón ↗</a><p>La casa de Amón, con su esposa Mut y su hijo Jonsu: los carneros, la capilla triple y su capilla de granito para la barca.</p><p class="gh-at">Ver <a href="#kk-1" aria-label="Nota 1">1</a> <a href="#kk-3" aria-label="Nota 3">3</a> <a href="#kk-8" aria-label="Nota 8">8</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/2BxeijiRHBny2UkhyPvtsh#god-aten" target="_blank" rel="noopener noreferrer">Atón ↗</a><p>Escondido dentro del Segundo Pilono: miles de bloques de los templos de Ajenatón al disco solar.</p><p class="gh-at">Ver <a href="#kk-4" aria-label="Nota 4">4</a></p></li>
+      <li><a class="gh-name" href="https://claude.ai/artifact/2BxeijiRHBny2UkhyPvtsh#god-ra" target="_blank" rel="noopener noreferrer">Ra ↗</a><p>El gran escarabajo de granito junto al Lago Sagrado representa el sol naciente.</p><p class="gh-at">Ver <a href="#kk-11" aria-label="Nota 11">11</a></p></li>
+    </ul>
   </section>
 
   <section aria-labelledby="planTitle" style="--c: var(--amun);">
