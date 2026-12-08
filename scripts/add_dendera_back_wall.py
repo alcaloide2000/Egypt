@@ -133,10 +133,13 @@ CSS = '''
   .bw .glyph { fill: var(--ink-soft); opacity: 0.45; } .bw .cart { fill: none; stroke: var(--ink); stroke-width: 1.3; }
   .bw .ghost { opacity: 0.45; }
   .bw .t-sub { paint-order: stroke; stroke: var(--rock); stroke-width: 3px; }
+  .bw-photos { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 0 0 1rem; }
+  .bw-photos figure { margin: 0; } .bw-photos img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+  .bw-photos figcaption { font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.4rem; line-height: 1.4; }
 '''
 
 SEC = {
- 'en': ('The back wall: Cleopatra and Caesarion', 'Walk round to the outside of the temple\'s south wall, the back of the building. This is what you will find, drawn simply.',
+ 'en': ('The back wall: Cleopatra and Caesarion', 'Walk round to the outside of the temple\'s south wall, the back of the building. Two photographs of the real wall, then a simple drawing that picks out who is who.',
         'Simplified drawing, not an exact copy: the real wall has more registers and many more figures.',
         [('Where', 'The temple faces north, towards the Nile, so its back wall is the south wall. Walk round the outside of the temple to reach it.'),
          ('The scene', 'Cleopatra VII walks behind her son Caesarion (Ptolemy XV), her child by Julius Caesar, and both make offerings to the gods of Dendera, led by Hathor and her son Ihy. Caesarion burns incense; Cleopatra shakes a sistrum, the goddess\'s sacred rattle, and wears Hathor\'s crown of cow horns, sun disk and plumes over a vulture cap.'),
@@ -145,7 +148,7 @@ SEC = {
          ('Hathor\'s face', 'In the middle of the same wall a large face of Hathor is carved in high relief, right behind the sanctuary. People who could not enter the temple came here to pray to her. It is damaged but still clear.'),
          ('Along the sides', 'Look at the lion-headed water spouts on the side walls: they threw the rain off the roof, away from the stone.')],
         'The back wall ↓'),
- 'es': ('El muro trasero: Cleopatra y Cesarión', 'Rodea el templo por fuera hasta su muro sur, la parte de atrás del edificio. Esto es lo que encontrarás, dibujado de forma sencilla.',
+ 'es': ('El muro trasero: Cleopatra y Cesarión', 'Rodea el templo por fuera hasta su muro sur, la parte de atrás del edificio. Dos fotografías del muro real y después un dibujo sencillo que señala quién es quién.',
         'Dibujo simplificado, no una copia exacta: el muro real tiene más registros y muchas más figuras.',
         [('Dónde', 'El templo mira al norte, hacia el Nilo, así que el muro trasero es el del sur. Hay que rodear el templo por fuera.'),
          ('La escena', 'Cleopatra VII va detrás de su hijo Cesarión (Ptolomeo XV), el hijo que tuvo con Julio César, y los dos presentan ofrendas a los dioses de Dendera, con Hathor y su hijo Ihy a la cabeza. Cesarión quema incienso; Cleopatra agita un sistro, el sonajero sagrado de la diosa, y lleva la corona de Hathor, cuernos de vaca, disco solar y plumas, sobre un tocado de buitre.'),
@@ -156,6 +159,13 @@ SEC = {
         'El muro trasero ↓'),
 }
 
+PHOTOS = {
+ 'en': [('dendera-cleopatra-caesarion.jpg', 'Cleopatra VII and Caesarion carved on the south wall of the Temple of Hathor', 'The real relief: Cleopatra (left), with horns, sun disk and plumes, behind Caesarion in the double crown, who offers incense. Photo: <a href="https://commons.wikimedia.org/wiki/File:Dendera_Tempel_Kleopatra_C%C3%A4sarion_05.jpg" target="_blank" rel="noopener">Olaf Tausch</a>, CC BY 3.0, via Wikimedia Commons.'),
+        ('dendera-back-wall-1900s.jpg', 'The whole back wall of the Temple of Hathor in an old black-and-white photograph', 'The middle of the same wall: the large Hathor emblem with the gods either side and the two lion-headed spouts above. Cleopatra and Caesarion stand at the outer ends. Lantern slide, early 20th century, <a href="https://commons.wikimedia.org/wiki/File:Dendera._Hathortempel_Exterieur_Reli%C3%ABf_op_de_zuidelijke_fa%C3%A7ade_met_centraal_offersc%C3%A8ne_van_Caesarion_en_Cleopatra_VII_Philopator_aan_de_enneade_van_Dendera,_GDE001186.jpg" target="_blank" rel="noopener">public domain</a>.')],
+ 'es': [('dendera-cleopatra-caesarion.jpg', 'Cleopatra VII y Cesarión tallados en el muro sur del templo de Hathor', 'El relieve real: Cleopatra (izquierda), con cuernos, disco solar y plumas, detrás de Cesarión con la doble corona, que ofrece incienso. Foto: <a href="https://commons.wikimedia.org/wiki/File:Dendera_Tempel_Kleopatra_C%C3%A4sarion_05.jpg" target="_blank" rel="noopener">Olaf Tausch</a>, CC BY 3.0, vía Wikimedia Commons.'),
+        ('dendera-back-wall-1900s.jpg', 'El muro trasero entero del templo de Hathor en una antigua fotografía en blanco y negro', 'El centro del mismo muro: el gran emblema de Hathor con los dioses a cada lado y las dos gárgolas con cabeza de león encima. Cleopatra y Cesarión están en los extremos. Diapositiva de linterna, principios del siglo XX, <a href="https://commons.wikimedia.org/wiki/File:Dendera._Hathortempel_Exterieur_Reli%C3%ABf_op_de_zuidelijke_fa%C3%A7ade_met_centraal_offersc%C3%A8ne_van_Caesarion_en_Cleopatra_VII_Philopator_aan_de_enneade_van_Dendera,_GDE001186.jpg" target="_blank" rel="noopener">dominio público</a>.')],
+}
+
 for f, L in (('dendera', 'en'), ('templo-de-dendera', 'es')):
     p = A + f + '.html'; s = open(p).read()
     s = re.sub(r'\n  /\* Back wall drawing \*/(?:\n  \.bw[^\n]*)*', '', s)
@@ -164,8 +174,8 @@ for f, L in (('dendera', 'en'), ('templo-de-dendera', 'es')):
     i = s.index('\n  /* Gods you can see here */'); s = s[:i] + CSS.rstrip('\n') + s[i:]
     title, note, cap, cards, see = SEC[L]
     sec = ('  <section aria-labelledby="cleoTitle" style="--c: var(--hat2);">\n    <h2 id="cleoTitle">%s</h2>\n    <p class="section-note">%s</p>\n'
-           '    <div class="figure bw">\n%s\n      <p class="caption">%s</p>\n    </div>\n    <div class="tips" style="margin-top: 1rem;">%s</div>\n  </section>\n\n') % (
-        title, note, svg(L), cap, ''.join('<div class="tip"><h3>%s</h3><p>%s</p></div>' % c for c in cards))
+           '%s    <div class="figure bw">\n%s\n      <p class="caption">%s</p>\n    </div>\n    <div class="tips" style="margin-top: 1rem;">%s</div>\n  </section>\n\n') % (
+        title, note, '    <div class="bw-photos">' + ''.join('<figure><img src="%s" alt="%s" loading="lazy"><figcaption>%s</figcaption></figure>' % ph for ph in PHOTOS[L]) + '</div>\n', svg(L), cap, ''.join('<div class="tip"><h3>%s</h3><p>%s</p></div>' % c for c in cards))
     i = s.index('  <section aria-labelledby="carvingTitle"'); s = s[:i] + sec + s[i:]
     m = re.search(r'(<li id="dn-12">.*?<p class="see">.*?)(</p></div></li>)', s, re.S)
     s = s[:m.start(2)] + ' · <a href="#cleoTitle">%s</a>' % see + s[m.start(2):]

@@ -120,6 +120,9 @@
   .bw .glyph { fill: var(--ink-soft); opacity: 0.45; } .bw .cart { fill: none; stroke: var(--ink); stroke-width: 1.3; }
   .bw .ghost { opacity: 0.45; }
   .bw .t-sub { paint-order: stroke; stroke: var(--rock); stroke-width: 3px; }
+  .bw-photos { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 0 0 1rem; }
+  .bw-photos figure { margin: 0; } .bw-photos img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+  .bw-photos figcaption { font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.4rem; line-height: 1.4; }
   /* Gods you can see here */
   .gh { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 0.7rem; }
   .gh li { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--gh); border-radius: 10px; padding: 0.7rem 0.85rem; display: grid; gap: 0.35rem; align-content: start; min-width: 0; }
@@ -242,7 +245,8 @@
 
   <section aria-labelledby="cleoTitle" style="--c: var(--hat2);">
     <h2 id="cleoTitle">The back wall: Cleopatra and Caesarion</h2>
-    <p class="section-note">Walk round to the outside of the temple's south wall, the back of the building. This is what you will find, drawn simply.</p>
+    <p class="section-note">Walk round to the outside of the temple's south wall, the back of the building. Two photographs of the real wall, then a simple drawing that picks out who is who.</p>
+    <div class="bw-photos"><figure><img src="dendera-cleopatra-caesarion.jpg" alt="Cleopatra VII and Caesarion carved on the south wall of the Temple of Hathor" loading="lazy"><figcaption>The real relief: Cleopatra (left), with horns, sun disk and plumes, behind Caesarion in the double crown, who offers incense. Photo: <a href="https://commons.wikimedia.org/wiki/File:Dendera_Tempel_Kleopatra_C%C3%A4sarion_05.jpg" target="_blank" rel="noopener">Olaf Tausch</a>, CC BY 3.0, via Wikimedia Commons.</figcaption></figure><figure><img src="dendera-back-wall-1900s.jpg" alt="The whole back wall of the Temple of Hathor in an old black-and-white photograph" loading="lazy"><figcaption>The middle of the same wall: the large Hathor emblem with the gods either side and the two lion-headed spouts above. Cleopatra and Caesarion stand at the outer ends. Lantern slide, early 20th century, <a href="https://commons.wikimedia.org/wiki/File:Dendera._Hathortempel_Exterieur_Reli%C3%ABf_op_de_zuidelijke_fa%C3%A7ade_met_centraal_offersc%C3%A8ne_van_Caesarion_en_Cleopatra_VII_Philopator_aan_de_enneade_van_Dendera,_GDE001186.jpg" target="_blank" rel="noopener">public domain</a>.</figcaption></figure></div>
     <div class="figure bw">
 <svg viewBox="0 0 760 380" role="img" aria-label="Simplified drawing of the outer back wall of the Temple of Hathor at Dendera. In the centre, a large face of Hathor with cow's ears and a heavy wig, crowned by a small shrine, sits in a shallow niche. On each side the same scene is carved as a mirror image: Cleopatra VII, wearing a vulture cap with cow horns, sun disk and two tall plumes, shakes a sistrum behind her son Caesarion, who wears the double crown and holds out a burning incense arm towards an offering table. Facing them stand the child god Ihy with a sistrum and Hathor with her horned sun disk, a sceptre and an ankh. Columns of hieroglyphs and cartouches fill the space above.">
 <rect width="760" height="380" class="wall"/>

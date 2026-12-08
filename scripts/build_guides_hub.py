@@ -100,7 +100,7 @@ for name in pairs:
     page = '<!doctype html>\n<html lang="%s">\n<meta charset="utf-8">\n%s' % (lang, src)
     open(os.path.join(out, name + '.html'), 'w').write(page)
     files['g/%s.html' % name] = os.path.join(out, name + '.html')
-    for mp3 in re.findall(r'src="([\w-]+\.mp3)"', src):
+    for mp3 in re.findall(r'src="([\w-]+\.(?:mp3|jpg))"', src):
         shutil.copy(os.path.join(ROOT, mp3), os.path.join(out, mp3))
         files['g/' + mp3] = os.path.join(out, mp3)
 json.dump(files, open(os.path.join(sys.argv[1], 'files.json'), 'w'), indent=1)
